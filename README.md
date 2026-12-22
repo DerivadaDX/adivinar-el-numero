@@ -1,6 +1,9 @@
 <h1 align="center">Adivinar el número</h1>
 
 <p align="center">
+  <a href="https://github.com/DerivadaDX/adivinar-el-numero/releases/latest">
+    <img src="https://img.shields.io/github/v/release/DerivadaDX/adivinar-el-numero" alt="Última versión">
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="Licencia GPL-3.0-only">
   </a>
