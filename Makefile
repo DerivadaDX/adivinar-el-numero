@@ -25,7 +25,7 @@ apk: image
 	$(GRADLE) assembleRelease
 
 sign:
-	@docker run --rm --network none -e KEYSTORE_PASSWORD \
+	@docker run --rm --network none -e APP_SIGNING_PASSWORD \
 		-v "$(CURDIR):/app" -v "$(KEYSTORE_FILE):/keystore.jks:ro" \
 		$(BUILD_IMAGE) bash tools/sign-apk.sh "$(APK)"
 

@@ -76,8 +76,8 @@ jobs:
       - name: Sign APK
         id: apk
         env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          APP_SIGNING_KEYSTORE: ${{ secrets.APP_SIGNING_KEYSTORE }}
+          APP_SIGNING_PASSWORD: ${{ secrets.APP_SIGNING_PASSWORD }}
           RELEASE_VERSION: ${{ steps.release.outputs.version }}
         shell: bash
         run: |
@@ -85,7 +85,7 @@ jobs:
 
           export KEYSTORE_FILE="${RUNNER_TEMP}/release.jks"
           trap 'rm -f "${KEYSTORE_FILE}"' EXIT
-          base64 --decode <<< "${KEYSTORE_BASE64}" > "${KEYSTORE_FILE}"
+          base64 --decode <<< "${APP_SIGNING_KEYSTORE}" > "${KEYSTORE_FILE}"
 
           apk="adivinar-el-numero-v${RELEASE_VERSION}.apk"
           make sign APK="${apk}"
