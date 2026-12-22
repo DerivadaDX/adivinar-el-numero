@@ -1,0 +1,14 @@
+{
+  "types": [
+    { "type": "feat", "section": "Features" },
+    { "type": "fix", "section": "Bug Fixes" },
+    { "type": "perf", "section": "Performance Improvements" },
+    { "type": "style", "section": "Styles" },
+    { "type": "refactor", "section": "Code Refactoring" }
+  ],
+  "bumpFiles": [
+    "package.json",
+    "package-lock.json",
+    { "filename": "app/build.gradle", "updater": "tools/gradle-version-updater.js" }
+  ]
+}

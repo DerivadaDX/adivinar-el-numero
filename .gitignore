@@ -39,3 +39,6 @@ keystore.properties
 
 # Playwright MCP snapshots
 .playwright-mcp/
+
+# Release tooling
+node_modules/

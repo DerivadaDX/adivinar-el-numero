@@ -1,4 +1,4 @@
-.PHONY: image emulator-image build clean emulator install
+.PHONY: image emulator-image build clean apk sign emulator install
 
 BUILD_IMAGE := adivinar-el-numero-build
 EMULATOR_IMAGE := adivinar-el-numero-emulator
@@ -20,6 +20,14 @@ build: image
 
 clean: image
 	$(GRADLE) clean
+
+apk: image
+	$(GRADLE) assembleRelease
+
+sign:
+	@docker run --rm --network none -e APP_SIGNING_PASSWORD \
+		-v "$(CURDIR):/app" -v "$(KEYSTORE_FILE):/keystore.jks:ro" \
+		$(BUILD_IMAGE) bash tools/sign-apk.sh "$(APK)"
 
 emulator: emulator-image
 	docker run --rm --init --name $(EMULATOR_CONTAINER) \
