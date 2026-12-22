@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/padding_8"
+    tools:context="derivadadx.juegodelnumero.MainActivity"
+    android:background="@drawable/img_fondo">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16"
+        android:gravity="center"
+        android:text="@string/titulo"
+        android:textColor="@color/negro"
+        android:textSize="@dimen/title_size"
+        android:padding="@dimen/padding_16"
+        android:background="@drawable/borde_negro">
+    </TextView>
+
+    <Button
+        style="@style/BotonMenu"
+        android:id="@+id/jugar"
+        android:text="@string/jugar"
+        android:background="@drawable/boton_verde_normal"
+        android:layout_centerVertical="true"/>
+
+    <Button
+        style="@style/BotonMenu"
+        android:id="@+id/instrucciones"
+        android:text="@string/instrucciones"
+        android:background="@drawable/boton_azul_normal"
+        android:layout_below="@id/jugar"/>
+
+    <Button
+        style="@style/BotonMenu"
+        android:id="@+id/salir"
+        android:text="@string/salir"
+        android:background="@drawable/boton_rojo_normal"
+        android:layout_below="@id/instrucciones"/>
+</RelativeLayout>

@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">Adivinar el número</string>
+
+    <!-- Menú inicial -->
+    <string name="titulo">ADIVINAR EL\n NÚMERO</string>
+    <string name="jugar">Jugar</string>
+    <string name="instrucciones">Instrucciones</string>
+    <string name="salir">Salir</string>
+
+    <!-- Juego -->
+    <string name="intentos">Intentos: 0</string>
+    <string name="numInput">Ingrese su número</string>
+    <string name="verificar">Verificar</string>
+    <string name="columna_numero">Números</string>
+    <string name="columna_aciertos">Aciertos</string>
+    <string name="columna_regular">Regulares</string>
+    <string name="numero_invalido">El número ingresado no es un número válido</string>
+    <string name="ingresar_numero">Debe ingresar un número</string>
+    <string name="btn_reinicar">&#8230;</string>
+    <string name="reiniciar">Reiniciar</string>
+    <string name="ganar">¡Bien hecho!</string>
+
+    <!-- Menú ganar -->
+    <string name="x">X</string>
+    <string name="volver_a_jugar">Volver a jugar</string>
+
+    <!-- Instrucciones -->
+    <string name="objetivo">El juego consiste en tratar de adivinar un número que se va a generar,
+        para ello se deben proponer posibles números, los cuales se responderán con \"aciertos\" y \"regulares\".\n
+\n Un \"regular\", indica que del número propuesto, un dígito se encuentra en el número a adivinar,
+        pero no se encuentra en la misma posición.\nPor ejemplo, si el número a adivinar es el \"1234\"
+        y el propuesto es \"4567\", el resultado será de \"1 regular\", ya que el \"4\" es parte del número a adivinar
+        pero no ocupan las misma posición.\n
+\nUn \"acierto\", en cambio, indica que del número propuesto, un dígito se encuentra tanto en el número,
+        como en su posición. Así, si el número propuesto es \"5281\" y el número a adivinar es \"5904\",
+        el resultado será de \"1 acierto", ya que el \"5\" es parte del número a adivinar y se encuentran ambos en la misma posición.\n
+    \n¡El número tiene todas sus cifras distintas y no empieza con 0!
+    </string>
+    <string name="explicacion">¡El número tiene todas sus cifras distintas y no empieza con 0!</string>
+</resources>

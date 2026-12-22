@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Sombra -->
+    <item
+        android:top="@dimen/sombra"
+        android:left="@dimen/sombra">
+
+        <shape android:shape="rectangle">
+
+            <solid android:color="@color/alpha_azul"/>
+
+            <corners android:radius="@dimen/corner_radius_chico"/>
+        </shape>
+    </item>
+
+    <!-- Relleno -->
+    <item
+        android:top="@dimen/sombra"
+        android:left="@dimen/sombra">
+
+        <shape android:shape="rectangle">
+
+            <solid android:color="@color/blanco"/>
+
+            <stroke
+                android:width="@dimen/thin_stroke"
+                android:color="@color/azul"/>
+
+            <corners android:radius="@dimen/corner_radius_chico"/>
+        </shape>
+    </item>
+</layer-list>
