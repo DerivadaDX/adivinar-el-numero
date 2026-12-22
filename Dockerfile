@@ -11,7 +11,6 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends curl unzip \
   && rm -rf /var/lib/apt/lists/*
 
-# Construir la imagen implica aceptar las licencias del SDK de Android.
 RUN curl -fsSL -o /tmp/tools.zip \
     "https://dl.google.com/android/repository/commandlinetools-linux-${CMDLINE_TOOLS_VERSION}_latest.zip" \
   && echo "${CMDLINE_TOOLS_SHA1}  /tmp/tools.zip" | sha1sum -c - \

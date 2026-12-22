@@ -21,7 +21,6 @@ build: image
 clean: image
 	$(GRADLE) clean
 
-# Abre el emulador en una ventana. Requiere KVM y un escritorio con X11.
 emulator: emulator-image
 	docker run --rm --init --name $(EMULATOR_CONTAINER) \
 		--device /dev/kvm --shm-size 1g \
@@ -30,7 +29,6 @@ emulator: emulator-image
 		-v "$(CURDIR):/app:ro" -v $(AVD_VOLUME):/avd \
 		$(EMULATOR_IMAGE) bash tools/emulator.sh
 
-# Compila, instala y abre la app en el emulador iniciado con `make emulator`.
 install: image
 	$(GRADLE) assembleDebug
 	docker exec $(EMULATOR_CONTAINER) adb wait-for-device
