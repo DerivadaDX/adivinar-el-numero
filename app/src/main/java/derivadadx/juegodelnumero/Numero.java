@@ -160,9 +160,7 @@ class Numero {
     static int aciertos(long numJuego, long numUsuario) {
         int [] juego = getArray(numJuego);
         int [] usuario = getArray(numUsuario);
-        if(juego.length != usuario.length) {
-            throw new IllegalArgumentException("Los números deben tener la misma cantidad de cifras");
-        }
+        validarMismaCantidadDeCifras(juego, usuario);
         int contador = 0;
         for(int i = 0; i < juego.length; i++) {
             if(juego[i] == usuario[i]) {
@@ -180,10 +178,12 @@ class Numero {
      * @param numJuego El número con el cual se va a comparar las coincidencias.
      * @param numUsuario Número del que se quiere saber las coincidencias con el primer parámetro.
      * @return Devuelve la cantidad de dígitos coincidentes que hay entre ambos parámetros.
+     * @throws IllegalArgumentException Si los números no tienen la misma cantidad de cifras.
      */
     static int regulares(long numJuego, long numUsuario) {
         int [] juego = getArray(numJuego);
         int [] usuario = getArray(numUsuario);
+        validarMismaCantidadDeCifras(juego, usuario);
         int contador = 0;
         for(int i = 0; i < juego.length; i++) {
             for(int j = 0; j < usuario.length; j++) {
@@ -193,5 +193,11 @@ class Numero {
             }
         }
         return contador;
+    }
+
+    private static void validarMismaCantidadDeCifras(int[] juego, int[] usuario) {
+        if(juego.length != usuario.length) {
+            throw new IllegalArgumentException("Los números deben tener la misma cantidad de cifras");
+        }
     }
 }

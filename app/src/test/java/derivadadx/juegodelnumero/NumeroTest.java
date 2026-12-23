@@ -116,6 +116,12 @@ public class NumeroTest {
     }
 
     @Test
+    public void regulares_DistintaCantidadDeCifras_LanzaExcepcion() {
+        assertThrows(IllegalArgumentException.class, () -> Numero.regulares(1234, 123));
+        assertThrows(IllegalArgumentException.class, () -> Numero.regulares(123, 1234));
+    }
+
+    @Test
     public void aciertosYRegulares_EjemploDelReadme_CoincidenConLoDocumentado() {
         assertEquals(1, Numero.aciertos(5904, 4951));
         assertEquals(2, Numero.regulares(5904, 4951));
