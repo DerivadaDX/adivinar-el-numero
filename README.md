@@ -28,8 +28,8 @@ Construir las imágenes implica aceptar las
 make build
 ```
 
-Compila la app y corre las verificaciones de `./gradlew build`. El APK de debug queda en
-`app/build/outputs/apk/debug/`.
+Compila la app y corre las verificaciones de `./gradlew build`, incluidos los tests. El APK de debug queda en
+`app/build/outputs/apk/debug/`. Para correr solo los tests, ejecutar `make test`.
 
 Para probar la app en un emulador con Android 16:
 

@@ -24,10 +24,6 @@ import static derivadadx.juegodelnumero.R.drawable.boton_verde_normal;
 import static derivadadx.juegodelnumero.R.drawable.boton_rojo_apretado;
 import static derivadadx.juegodelnumero.R.drawable.boton_rojo_normal;
 
-/**
- * @author Iván F. (DerivadaDX)
- */
-
 public class Juego extends AppCompatActivity {
 
     // EditText
@@ -116,7 +112,7 @@ public class Juego extends AppCompatActivity {
                         long input = Integer.valueOf(StrInput);
                         gano = (input == numeroGanador);
                         if(!gano) {
-                            if (Numero.repiteCifras(input) || (Numero.length(input) != cifras)) {
+                            if (!Numero.esValido(input, cifras)) {
                                 Resultado.errorMsg(appContext, NUMERO_INVALIDO);
                             } else {
                                 cantIntentos++;
