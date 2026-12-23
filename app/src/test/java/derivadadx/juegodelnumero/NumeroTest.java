@@ -3,6 +3,7 @@ package derivadadx.juegodelnumero;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -58,6 +59,17 @@ public class NumeroTest {
     }
 
     @Test
+    public void generar_DosVecesEnLaMismaInstancia_ReemplazaElNumeroAnterior() {
+        Numero numero = new Numero(CIFRAS);
+
+        for (int i = 0; i < REPETICIONES; i++) {
+            numero.generar();
+
+            assertTrue("Generado: " + numero.getNumero(), Numero.esValido(numero.getNumero(), CIFRAS));
+        }
+    }
+
+    @Test
     public void aciertos_NingunaCifraEnComun_DevuelveCero() {
         assertEquals(0, Numero.aciertos(1234, 5678));
     }
@@ -75,6 +87,12 @@ public class NumeroTest {
     @Test
     public void aciertos_TodasEnSuLugar_DevuelveCuatro() {
         assertEquals(4, Numero.aciertos(1234, 1234));
+    }
+
+    @Test
+    public void aciertos_DistintaCantidadDeCifras_LanzaExcepcion() {
+        assertThrows(IllegalArgumentException.class, () -> Numero.aciertos(1234, 123));
+        assertThrows(IllegalArgumentException.class, () -> Numero.aciertos(123, 1234));
     }
 
     @Test
