@@ -5,9 +5,6 @@ import java.util.Random;
 /**
  * Genera un numArray aleatorio con todas sus cifras distintas,
  * la cantidad de cifras se indica en el constructor (debe ser menor a 10).
- *
- * @author Iván F. (DerivadaDX)
- *
  */
 class Numero {
 
@@ -31,13 +28,6 @@ class Numero {
 
     // Métodos de instancia
 
-    /**
-     * Método que verifica si un dígito ya es parte del número instanciado.
-     *
-     * @param digito Dígito que se va a verificar si ya es parte del número.
-     * @param indice Ubicación del dígito dentro del número.
-     * @return Devuelve <b>true</b> en caso de que el parámetro <i>numArray</i> ya forme parte del número instanciado y <b>false</b> en caso contrario.
-     */
     private boolean esRepetido(int digito, int indice) {
         for (int i = 0; i < indice; i++) {
             if (digito == this.numArray[i]) {
@@ -47,19 +37,10 @@ class Numero {
         return false;
     }
 
-    /**
-     * Asigna al número instanciado el valor de <i>numArray</i>, en la posición "<i>posicion</i>".
-     *
-     * @param numero   Valor a asignar al número instanciado.
-     * @param posicion Posición dentro del número que ocupará el valor de <i>numArray</i>.
-     */
     private void setDigito(int numero, int posicion) {
         this.numArray[posicion] = numero;
     }
 
-    /**
-     * Método que asigna valor a la variable de clase <i>numero</i> según lo almacenado en <i>numArray</i>.
-     */
     private void setNumero() {
         for (int i = 0; i < length; i++) {
             this.numero += this.numArray[i] * Math.pow(10, length - i - 1);
@@ -92,14 +73,6 @@ class Numero {
 
     // Métodos de clase
 
-    /**
-     * Dado un número entero devuelve un <b>int[]</b> que contiene la cantidad de apariciones
-     * de cada cifra del entero, cada cifra se corresponde con los índices del <b>int[]</b>.
-     * @param num Número que se quiere saber la cantidad de cifras repetidas que tiene.
-     * @return Devuelve un <i>Array de enteros</i> (<b>int[]</b>), con <i>length</i> = 10
-     * en el cual figuran la cantidad de repeticiones de cada cifra del parámetro <i>numArray</i>
-     * Ej: El 1123 dará como resultado [0,2,1,1,0,0,0,0,0,0].
-     */
     private static int[] cantidadDeRepeticiones(long num) {
         int[] repeticiones = new int[10];
         while (num > 0) {

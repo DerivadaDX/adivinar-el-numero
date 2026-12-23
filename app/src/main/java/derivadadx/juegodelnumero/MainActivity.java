@@ -16,10 +16,6 @@ import static derivadadx.juegodelnumero.R.drawable.boton_rojo_normal;
 import static derivadadx.juegodelnumero.R.drawable.boton_verde_apretado;
 import static derivadadx.juegodelnumero.R.drawable.boton_verde_normal;
 
-/**
- * @author Iván F. (DerivadaDX)
- */
-
 public class MainActivity extends AppCompatActivity {
 
     Button jugar;

@@ -6,10 +6,6 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-/**
- * @author Iván F. (DerivadaDX)
- */
-
 class Resultado {
 
     static void errorMsg(Context appContext, String msg) {
