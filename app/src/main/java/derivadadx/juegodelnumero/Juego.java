@@ -116,7 +116,7 @@ public class Juego extends AppCompatActivity {
                         long input = Integer.valueOf(StrInput);
                         gano = (input == numeroGanador);
                         if(!gano) {
-                            if (Numero.repiteCifras(input) || (Numero.length(input) != cifras)) {
+                            if (!Numero.esValido(input, cifras)) {
                                 Resultado.errorMsg(appContext, NUMERO_INVALIDO);
                             } else {
                                 cantIntentos++;

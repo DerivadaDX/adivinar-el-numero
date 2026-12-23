@@ -32,20 +32,6 @@ class Numero {
     // Métodos de instancia
 
     /**
-     * Método <b>toString</b> de la clase.
-     *
-     * @return Devuelve un <b>String</b> con la representación de la variable <i>numArray</i>.
-     */
-    @Override
-    public String toString() {
-        String numero = "";
-        for (int i = 0; i < length; i++) {
-            numero += this.numArray[i];
-        }
-        return numero;
-    }
-
-    /**
      * Método que verifica si un dígito ya es parte del número instanciado.
      *
      * @param digito Dígito que se va a verificar si ya es parte del número.
@@ -104,15 +90,6 @@ class Numero {
         return this.numero;
     }
 
-    /**
-     * Método que retorna un <b>int[]</b> con las cifras separadas del número instanciado.<br>
-     * Ej: Si Numero num = 12345, num.<i>getIntArray()</i> = [1,2,3,4,5].
-     */
-
-    int[] getArray() {
-        return this.numArray;
-    }
-
     // Métodos de clase
 
     /**
@@ -130,7 +107,6 @@ class Numero {
             repeticiones[(int) digito]++;
             num /= 10;
         }
-        System.out.println(repeticiones[0]);
         return repeticiones;
     }
 
@@ -199,20 +175,9 @@ class Numero {
     }
 
     /**
-     * Método para saber si dos números <b>long</b> son iguales.
-     * @param x Primer número a comparar.
-     * @param y Segundo número a comparar.
-     * @return Devuelve el resultado de la comparación "x == y".
-     */
-
-    static boolean sonIguales(long x, long y) {
-        return x == y;
-    }
-
-    /**
      * Compara el número <i>numUsuario</i> con <i>numJuego</i> en busca de cifras que coincidan
      * y devuelve la cantidad de coincidencias encontradas.<br>
-     * Ej: <i>aciertos(1234, 3214)</i> = 1, porque el "4" es la única cifra que coincide.
+     * Ej: <i>aciertos(1234, 3214)</i> = 2, porque el "2" y el "4" coinciden.
      * @param numJuego El número con el cual se va a comparar las coincidencias.
      * @param numUsuario Número del que se quiere saber las coincidencias con el primer parámetro.
      * @return Devuelve la cantidad de cifras coincidentes que hay entre ambos parámetros.
@@ -232,8 +197,8 @@ class Numero {
     /** Compara el número <i>numUsuario</i> con <i>numJuego</i> en busca de dígitos que coincidan,
      * pero que no sean la misma cifra, es decir que no ocupen posición dentro del número y
      * devuelve la cantidad de coincidencias encontradas.<br>
-     * Ej: <i>regulares(1234,3214)</i> = 3, ya que 1, 2 y 3 son dígitos de ambos números, pero no se
-     * encuentran en la misma posición, como el 4, que en ambos ocupa la unidad.
+     * Ej: <i>regulares(1234,3214)</i> = 2, ya que 1 y 3 son dígitos de ambos números, pero no se
+     * encuentran en la misma posición, como el 2 y el 4.
      * @param numJuego El número con el cual se va a comparar las coincidencias.
      * @param numUsuario Número del que se quiere saber las coincidencias con el primer parámetro.
      * @return Devuelve la cantidad de dígitos coincidentes que hay entre ambos parámetros.
