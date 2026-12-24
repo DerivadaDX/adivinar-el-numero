@@ -26,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        BordesDePantalla.ajustar(this, findViewById(R.id.main));
 
         jugar = (Button) findViewById(R.id.jugar);
         instrucciones = (Button) findViewById(R.id.instrucciones);

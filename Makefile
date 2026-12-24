@@ -7,7 +7,8 @@ GRADLE_VOLUME := adivinar-el-numero-gradle
 AVD_VOLUME := adivinar-el-numero-avd
 XAUTHORITY ?= $(HOME)/.Xauthority
 
-GRADLE := docker run --rm -v "$(CURDIR):/app" -v $(GRADLE_VOLUME):/gradle $(BUILD_IMAGE) ./gradlew --no-daemon
+GRADLE := docker run --rm -v "$(CURDIR):/app" -v $(GRADLE_VOLUME):/gradle \
+	-e ANDROID_USER_HOME=/gradle/android $(BUILD_IMAGE) ./gradlew --no-daemon
 
 image:
 	docker build --target build -t $(BUILD_IMAGE) .

@@ -33,7 +33,7 @@
         pero no ocupan las misma posición.\n
 \nUn \"acierto\", en cambio, indica que del número propuesto, un dígito se encuentra tanto en el número,
         como en su posición. Así, si el número propuesto es \"5281\" y el número a adivinar es \"5904\",
-        el resultado será de \"1 acierto", ya que el \"5\" es parte del número a adivinar y se encuentran ambos en la misma posición.\n
+        el resultado será de \"1 acierto\", ya que el \"5\" es parte del número a adivinar y se encuentran ambos en la misma posición.\n
     \n¡El número tiene todas sus cifras distintas y no empieza con 0!
     </string>
     <string name="explicacion">¡El número tiene todas sus cifras distintas y no empieza con 0!</string>
