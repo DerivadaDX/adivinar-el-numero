@@ -69,6 +69,7 @@ public class Juego extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_juego);
+        BordesDePantalla.ajustar(this, findViewById(R.id.juego));
 
         numInput = (EditText) findViewById(R.id.numInput);
         intentos = (TextView) findViewById(R.id.intentos);
@@ -99,6 +100,7 @@ public class Juego extends AppCompatActivity {
         numero.generar();
         numeroGanador = numero.getNumero();
         numInput.setFilters(new InputFilter[] {new InputFilter.LengthFilter(cifras)});
+        numInput.requestFocus();
 
         // Ingresar números
         numInput.setOnEditorActionListener(new TextView.OnEditorActionListener() {
@@ -309,6 +311,7 @@ public class Juego extends AppCompatActivity {
     }
 
     private void mostrarTeclado() {
+        numInput.requestFocus();
         teclado.showSoftInput(numInput, InputMethodManager.SHOW_IMPLICIT);
     }
 

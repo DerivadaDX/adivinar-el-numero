@@ -9,7 +9,7 @@ android {
     defaultConfig {
         applicationId = 'derivadadx.juegodelnumero'
         minSdk = 23
-        targetSdk = 25
+        targetSdk = 36
         versionCode = 4
         versionName = '1.0.0'
     }
@@ -19,11 +19,6 @@ android {
             minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
-    }
-
-    lint {
-        // Quitar al subir targetSdk a 36.
-        disable 'ExpiredTargetSdkVersion'
     }
 }
 
