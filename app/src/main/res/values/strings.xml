@@ -6,6 +6,9 @@
     <string name="jugar">Jugar</string>
     <string name="instrucciones">Instrucciones</string>
     <string name="salir">Salir</string>
+    <string name="politica_de_privacidad">Política de privacidad</string>
+    <string name="url_politica_de_privacidad" translatable="false">https://derivadadx.com/adivinar-el-numero/privacy/</string>
+    <string name="error_politica_de_privacidad">No se pudo abrir la política de privacidad</string>
 
     <!-- Juego -->
     <string name="intentos">Intentos: 0</string>

@@ -1,7 +1,9 @@
 package derivadadx.juegodelnumero;
 
 import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.net.Uri;
 import androidx.core.content.ContextCompat;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
@@ -104,5 +106,16 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        findViewById(R.id.politica_de_privacidad).setOnClickListener(v -> abrirPoliticaDePrivacidad());
+    }
+
+    private void abrirPoliticaDePrivacidad() {
+        Uri url = Uri.parse(getString(R.string.url_politica_de_privacidad));
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, url));
+        } catch (ActivityNotFoundException e) {
+            Resultado.errorMsg(getApplicationContext(), getString(R.string.error_politica_de_privacidad));
+        }
     }
 }
