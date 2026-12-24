@@ -9,6 +9,7 @@
     android:background="@drawable/img_fondo">
 
     <TextView
+        android:id="@+id/titulo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_16"
@@ -20,24 +21,45 @@
         android:background="@drawable/borde_negro">
     </TextView>
 
-    <Button
-        style="@style/BotonMenu"
-        android:id="@+id/jugar"
-        android:text="@string/jugar"
-        android:background="@drawable/boton_verde_normal"
-        android:layout_centerVertical="true"/>
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/titulo"
+        android:layout_above="@+id/politica_de_privacidad"
+        android:gravity="center_vertical">
 
-    <Button
-        style="@style/BotonMenu"
-        android:id="@+id/instrucciones"
-        android:text="@string/instrucciones"
-        android:background="@drawable/boton_azul_normal"
-        android:layout_below="@id/jugar"/>
+        <Button
+            style="@style/BotonMenu"
+            android:id="@+id/jugar"
+            android:text="@string/jugar"
+            android:background="@drawable/boton_verde_normal"/>
 
-    <Button
-        style="@style/BotonMenu"
-        android:id="@+id/salir"
-        android:text="@string/salir"
-        android:background="@drawable/boton_rojo_normal"
-        android:layout_below="@id/instrucciones"/>
+        <Button
+            style="@style/BotonMenu"
+            android:id="@+id/instrucciones"
+            android:text="@string/instrucciones"
+            android:background="@drawable/boton_azul_normal"
+            android:layout_below="@id/jugar"/>
+
+        <Button
+            style="@style/BotonMenu"
+            android:id="@+id/salir"
+            android:text="@string/salir"
+            android:background="@drawable/boton_rojo_normal"
+            android:layout_below="@id/instrucciones"/>
+    </RelativeLayout>
+
+    <TextView
+        android:id="@id/politica_de_privacidad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:gravity="center"
+        android:paddingLeft="@dimen/padding_16"
+        android:paddingRight="@dimen/padding_16"
+        android:text="@string/politica_de_privacidad"
+        android:textColor="@color/negro"
+        android:textSize="@dimen/normal_text_size_hdpi"/>
 </RelativeLayout>
