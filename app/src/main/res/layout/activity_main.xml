@@ -60,6 +60,7 @@
         android:paddingLeft="@dimen/padding_16"
         android:paddingRight="@dimen/padding_16"
         android:text="@string/politica_de_privacidad"
+        android:background="@drawable/fondo_politica_de_privacidad"
         android:textColor="@color/negro"
         android:textSize="@dimen/normal_text_size_hdpi"/>
 </RelativeLayout>
