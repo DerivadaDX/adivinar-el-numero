@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'adivinar-el-numero'
-include ':app'
+rootProject.name = "adivinar-el-numero"
+include(":app")
