@@ -1,4 +1,4 @@
-package derivadadx.juegodelnumero;
+package derivadadx.adivinarelnumero;
 
 import android.animation.ObjectAnimator;
 import android.annotation.SuppressLint;
@@ -17,12 +17,12 @@ import android.widget.EditText;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import static derivadadx.juegodelnumero.R.drawable.boton_negro_apretado;
-import static derivadadx.juegodelnumero.R.drawable.boton_negro_normal;
-import static derivadadx.juegodelnumero.R.drawable.boton_verde_apretado;
-import static derivadadx.juegodelnumero.R.drawable.boton_verde_normal;
-import static derivadadx.juegodelnumero.R.drawable.boton_rojo_apretado;
-import static derivadadx.juegodelnumero.R.drawable.boton_rojo_normal;
+import static derivadadx.adivinarelnumero.R.drawable.boton_negro_apretado;
+import static derivadadx.adivinarelnumero.R.drawable.boton_negro_normal;
+import static derivadadx.adivinarelnumero.R.drawable.boton_verde_apretado;
+import static derivadadx.adivinarelnumero.R.drawable.boton_verde_normal;
+import static derivadadx.adivinarelnumero.R.drawable.boton_rojo_apretado;
+import static derivadadx.adivinarelnumero.R.drawable.boton_rojo_normal;
 
 public class Juego extends AppCompatActivity {
 
