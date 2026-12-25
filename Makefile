@@ -1,4 +1,4 @@
-.PHONY: image emulator-image build test clean apk sign emulator install
+.PHONY: image emulator-image build assemble lint test clean apk sign emulator install
 
 BUILD_IMAGE := adivinar-el-numero-build
 EMULATOR_IMAGE := adivinar-el-numero-emulator
@@ -19,6 +19,12 @@ emulator-image:
 
 build: image
 	$(GRADLE) build
+
+assemble: image
+	$(GRADLE) assemble
+
+lint: image
+	$(GRADLE) lint
 
 test: image
 	$(GRADLE) testDebugUnitTest
