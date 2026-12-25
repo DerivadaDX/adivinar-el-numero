@@ -1,4 +1,4 @@
-package derivadadx.juegodelnumero;
+package derivadadx.adivinarelnumero;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;

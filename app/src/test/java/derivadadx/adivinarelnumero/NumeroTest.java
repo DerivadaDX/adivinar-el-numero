@@ -1,4 +1,4 @@
-package derivadadx.juegodelnumero;
+package derivadadx.adivinarelnumero;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;

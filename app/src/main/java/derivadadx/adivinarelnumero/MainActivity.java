@@ -1,4 +1,4 @@
-package derivadadx.juegodelnumero;
+package derivadadx.adivinarelnumero;
 
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
@@ -11,12 +11,12 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Button;
 
-import static derivadadx.juegodelnumero.R.drawable.boton_azul_apretado;
-import static derivadadx.juegodelnumero.R.drawable.boton_azul_normal;
-import static derivadadx.juegodelnumero.R.drawable.boton_rojo_apretado;
-import static derivadadx.juegodelnumero.R.drawable.boton_rojo_normal;
-import static derivadadx.juegodelnumero.R.drawable.boton_verde_apretado;
-import static derivadadx.juegodelnumero.R.drawable.boton_verde_normal;
+import static derivadadx.adivinarelnumero.R.drawable.boton_azul_apretado;
+import static derivadadx.adivinarelnumero.R.drawable.boton_azul_normal;
+import static derivadadx.adivinarelnumero.R.drawable.boton_rojo_apretado;
+import static derivadadx.adivinarelnumero.R.drawable.boton_rojo_normal;
+import static derivadadx.adivinarelnumero.R.drawable.boton_verde_apretado;
+import static derivadadx.adivinarelnumero.R.drawable.boton_verde_normal;
 
 public class MainActivity extends AppCompatActivity {
 

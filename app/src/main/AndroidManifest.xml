@@ -17,13 +17,19 @@
         android:theme="@style/AppTheme">
         <activity
             android:name=".MainActivity"
+            android:screenOrientation="portrait"/>
+
+        <!-- Conserva el nombre anterior de la pantalla inicial: si cambia, el ícono puede desaparecer de la pantalla de
+             inicio de quienes ya tienen la app instalada. -->
+        <activity-alias
+            android:name="derivadadx.juegodelnumero.MainActivity"
             android:exported="true"
-            android:screenOrientation="portrait">
+            android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <activity
             android:name=".Juego"
