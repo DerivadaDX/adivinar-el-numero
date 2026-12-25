@@ -9,6 +9,6 @@
   "bumpFiles": [
     "package.json",
     "package-lock.json",
-    { "filename": "app/build.gradle", "updater": "tools/gradle-version-updater.js" }
+    { "filename": "app/build.gradle.kts", "updater": "tools/gradle-version-updater.js" }
   ]
 }

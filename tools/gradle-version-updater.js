@@ -1,4 +1,4 @@
-const VERSION_NAME = /(versionName = ')([^']+)(')/;
+const VERSION_NAME = /(versionName = ")([^"]+)(")/;
 const VERSION_CODE = /(versionCode = )(\d+)/;
 
 module.exports.readVersion = (contents) => contents.match(VERSION_NAME)[2];

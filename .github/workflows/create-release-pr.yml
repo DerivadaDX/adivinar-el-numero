@@ -77,7 +77,7 @@ jobs:
           ' CHANGELOG.md
           echo "::endgroup::"
 
-          git add package.json package-lock.json app/build.gradle CHANGELOG.md
+          git add package.json package-lock.json app/build.gradle.kts CHANGELOG.md
 
           if git diff --cached --quiet; then
             echo "npm run version no produjo cambios de release" >&2
