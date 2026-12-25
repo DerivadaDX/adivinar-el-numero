@@ -4,10 +4,11 @@ BUILD_IMAGE := adivinar-el-numero-build
 EMULATOR_IMAGE := adivinar-el-numero-emulator
 EMULATOR_CONTAINER := adivinar-el-numero-emulator
 GRADLE_VOLUME := adivinar-el-numero-gradle
+MAVEN_VOLUME := adivinar-el-numero-maven
 AVD_VOLUME := adivinar-el-numero-avd
 XAUTHORITY ?= $(HOME)/.Xauthority
 
-GRADLE := docker run --rm -v "$(CURDIR):/app" -v $(GRADLE_VOLUME):/gradle \
+GRADLE := docker run --rm -v "$(CURDIR):/app" -v $(GRADLE_VOLUME):/gradle -v $(MAVEN_VOLUME):/root/.m2 \
 	-e ANDROID_USER_HOME=/gradle/android $(BUILD_IMAGE) ./gradlew --no-daemon
 
 image:
