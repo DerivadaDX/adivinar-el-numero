@@ -20,5 +20,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Build Docker image
+        run: make image
+
       - name: Build
-        run: make build
+        run: make assemble
+
+      - name: Lint
+        run: make lint
+
+      - name: Test
+        run: make test

@@ -18,8 +18,8 @@ RUN curl -fsSL -o /tmp/tools.zip \
   && unzip -q /tmp/tools.zip -d "${ANDROID_HOME}/cmdline-tools" \
   && mv "${ANDROID_HOME}/cmdline-tools/cmdline-tools" "${ANDROID_HOME}/cmdline-tools/latest" \
   && rm /tmp/tools.zip \
-  && yes | sdkmanager --licenses > /dev/null \
-  && sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+  && android --no-metrics --sdk="${ANDROID_HOME}" sdk install \
+    "platform-tools" "platforms/android-36" "build-tools/36.0.0" > /dev/null
 
 WORKDIR /app
 
@@ -36,4 +36,5 @@ RUN apt-get update \
     libxkbcommon-x11-0 libxkbfile1 libxrandr2 libxtst6 \
   && rm -rf /var/lib/apt/lists/*
 
-RUN sdkmanager --install "emulator" "system-images;android-36;google_apis;x86_64" > /dev/null
+RUN android --no-metrics --sdk="${ANDROID_HOME}" sdk install \
+    "emulator" "system-images/android-36/google_apis/x86_64" > /dev/null
