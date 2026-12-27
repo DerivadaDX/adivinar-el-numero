@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := build
 
-.PHONY: apk assemble build clean emulator emulator-image image install lint sign test
+.PHONY: apk assemble build clean emulator emulator-image format format-check image install lint sign test
 
 BUILD_IMAGE := adivinar-el-numero-build
 EMULATOR_IMAGE := adivinar-el-numero-emulator
@@ -35,6 +35,12 @@ emulator: emulator-image
 
 emulator-image:
 	docker build --target emulator -t $(EMULATOR_IMAGE) .
+
+format: image
+	$(GRADLE) ktlintFormat
+
+format-check: image
+	$(GRADLE) ktlintCheck
 
 image:
 	docker build --target build -t $(BUILD_IMAGE) .

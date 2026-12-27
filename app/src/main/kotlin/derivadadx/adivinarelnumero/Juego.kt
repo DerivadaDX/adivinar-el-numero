@@ -106,13 +106,27 @@ class Juego : AppCompatActivity() {
                             cantIntentos++
                             numInput.setText("")
                             Resultado.actualizarResultados(
-                                numeros, aciertos, regulares, intentos, numeroGanador, strInput, input, cantIntentos
+                                numeros,
+                                aciertos,
+                                regulares,
+                                intentos,
+                                numeroGanador,
+                                strInput,
+                                input,
+                                cantIntentos
                             )
                         }
                     } else {
                         cantIntentos++
                         Resultado.actualizarResultados(
-                            numeros, aciertos, regulares, intentos, numeroGanador, strInput, input, cantIntentos
+                            numeros,
+                            aciertos,
+                            regulares,
+                            intentos,
+                            numeroGanador,
+                            strInput,
+                            input,
+                            cantIntentos
                         )
                         Resultado.ganar(numInput, ganarStr)
                         Resultado.menuGanar(intentosFinal, numeroFinal, cantIntentos, numeroGanador)
@@ -153,10 +167,12 @@ class Juego : AppCompatActivity() {
         // Animación de botón
         mostrarReiniciar.setOnTouchListener { _, event ->
             if (event.action == MotionEvent.ACTION_DOWN) {
-                mostrarReiniciar.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_negro_apretado)
+                mostrarReiniciar.background =
+                    ContextCompat.getDrawable(applicationContext, R.drawable.boton_negro_apretado)
                 mostrarReiniciar.setPadding(10, 10, 0, 0)
             } else if (event.action == MotionEvent.ACTION_UP) {
-                mostrarReiniciar.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_negro_normal)
+                mostrarReiniciar.background =
+                    ContextCompat.getDrawable(applicationContext, R.drawable.boton_negro_normal)
             }
             false
         }

@@ -50,6 +50,9 @@ jobs:
       - name: Build Docker image
         run: make image
 
+      - name: Check formatting
+        run: make format-check
+
       - name: Build
         run: make assemble
 
