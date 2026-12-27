@@ -5,8 +5,8 @@
 BUILD_IMAGE := adivinar-el-numero-build
 EMULATOR_IMAGE := adivinar-el-numero-emulator
 EMULATOR_CONTAINER := adivinar-el-numero-emulator
-GRADLE_VOLUME := adivinar-el-numero-gradle
-MAVEN_VOLUME := adivinar-el-numero-maven
+GRADLE_VOLUME ?= adivinar-el-numero-gradle
+MAVEN_VOLUME ?= adivinar-el-numero-maven
 AVD_VOLUME := adivinar-el-numero-avd
 XAUTHORITY ?= $(HOME)/.Xauthority
 
