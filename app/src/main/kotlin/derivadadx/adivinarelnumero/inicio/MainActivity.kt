@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero
+package derivadadx.adivinarelnumero.inicio
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -9,6 +9,11 @@ import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import derivadadx.adivinarelnumero.BordesDePantalla
+import derivadadx.adivinarelnumero.Mensajes
+import derivadadx.adivinarelnumero.R
+import derivadadx.adivinarelnumero.instrucciones.Instrucciones
+import derivadadx.adivinarelnumero.juego.Juego
 
 class MainActivity : AppCompatActivity() {
 
@@ -79,7 +84,7 @@ class MainActivity : AppCompatActivity() {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, url))
         } catch (e: ActivityNotFoundException) {
-            Resultado.errorMsg(applicationContext, getString(R.string.error_politica_de_privacidad))
+            Mensajes.errorMsg(applicationContext, getString(R.string.error_politica_de_privacidad))
         }
     }
 }

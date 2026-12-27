@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero
+package derivadadx.adivinarelnumero.juego
 
 import android.animation.ObjectAnimator
 import android.content.Context
@@ -14,6 +14,9 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import derivadadx.adivinarelnumero.BordesDePantalla
+import derivadadx.adivinarelnumero.Mensajes
+import derivadadx.adivinarelnumero.R
 
 class Juego : AppCompatActivity() {
 
@@ -101,7 +104,7 @@ class Juego : AppCompatActivity() {
                     gano = input == numeroGanador
                     if (!gano) {
                         if (!Numero.esValido(input, cifras)) {
-                            Resultado.errorMsg(applicationContext, numeroInvalido)
+                            Mensajes.errorMsg(applicationContext, numeroInvalido)
                         } else {
                             cantIntentos++
                             numInput.setText("")
@@ -157,7 +160,7 @@ class Juego : AppCompatActivity() {
                         volverAJugarTranslate.start()
                     }
                 } catch (e: Exception) {
-                    Resultado.errorMsg(applicationContext, debeIngresarUnNumero)
+                    Mensajes.errorMsg(applicationContext, debeIngresarUnNumero)
                 }
                 handled = true
             }

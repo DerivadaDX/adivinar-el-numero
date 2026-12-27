@@ -1,18 +1,10 @@
-package derivadadx.adivinarelnumero
+package derivadadx.adivinarelnumero.juego
 
-import android.content.Context
-import android.view.Gravity
 import android.widget.EditText
 import android.widget.TextView
-import android.widget.Toast
+import derivadadx.adivinarelnumero.R
 
 internal object Resultado {
-
-    fun errorMsg(appContext: Context, msg: String) {
-        val notificacion = Toast.makeText(appContext, msg, Toast.LENGTH_SHORT)
-        notificacion.setGravity(Gravity.CENTER, 0, 0)
-        notificacion.show()
-    }
 
     private fun agregarAlInicio(actual: String, agregar: String) = "$agregar\n$actual"
 

@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero
+package derivadadx.adivinarelnumero.juego
 
 import java.util.Random
 import kotlin.math.pow

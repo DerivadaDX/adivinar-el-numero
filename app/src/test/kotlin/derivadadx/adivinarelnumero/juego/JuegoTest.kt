@@ -1,10 +1,11 @@
-package derivadadx.adivinarelnumero
+package derivadadx.adivinarelnumero.juego
 
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
+import derivadadx.adivinarelnumero.R
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

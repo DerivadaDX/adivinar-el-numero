@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="@dimen/padding_8"
-    tools:context="derivadadx.adivinarelnumero.Juego"
+    tools:context="derivadadx.adivinarelnumero.juego.Juego"
     android:background="@drawable/img_fondo">
 
     <TextView
