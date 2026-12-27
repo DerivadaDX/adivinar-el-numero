@@ -5,6 +5,19 @@ on:
   push:
     branches: ["main"]
 
+    # Se corre el workflow desde main cuando se modifica alguno de estos archivos para que se guarde la caché,
+    # porque la que se guarda desde main es la que comparten todos los PR.
+    paths:
+      - .github/workflows/ci.yml
+      - Dockerfile
+      - gradle.properties
+      - gradle/**
+      - "**/*.gradle.kts"
+
+  # Permite correr el workflow a mano para volver a guardar la caché por si GitHub la borra, porque lo hace si no se
+  # usa durante 7 días.
+  workflow_dispatch:
+
 permissions:
   contents: read
 
@@ -16,9 +29,23 @@ jobs:
   verify:
     runs-on: ubuntu-latest
 
+    env:
+      GRADLE_VOLUME: /tmp/gradle
+      MAVEN_VOLUME: /tmp/maven
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Cache dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            /tmp/gradle/caches/modules-2
+            /tmp/gradle/wrapper
+            /tmp/maven
+          key: dependencies-${{ hashFiles('gradle/**', '**/*.gradle.kts') }}
+          restore-keys: dependencies-
 
       - name: Build Docker image
         run: make image
