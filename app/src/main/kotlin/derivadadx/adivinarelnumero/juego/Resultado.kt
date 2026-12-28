@@ -25,8 +25,8 @@ internal object Resultado {
         cantIntentos: Int
     ) {
         numeros.text = agregarAlInicio(numeros.text.toString(), strInput)
-        aciertos.text = agregarAlInicio(aciertos.text.toString(), Numero.aciertos(numeroGanador, input).toString())
-        regulares.text = agregarAlInicio(regulares.text.toString(), Numero.regulares(numeroGanador, input).toString())
+        aciertos.text = agregarAlInicio(aciertos.text.toString(), NumeroViejo.aciertos(numeroGanador, input).toString())
+        regulares.text = agregarAlInicio(regulares.text.toString(), NumeroViejo.regulares(numeroGanador, input).toString())
         setIntentos(intentos, cantIntentos)
     }
 

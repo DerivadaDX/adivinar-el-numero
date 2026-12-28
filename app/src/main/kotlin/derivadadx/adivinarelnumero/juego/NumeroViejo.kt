@@ -7,12 +7,12 @@ import kotlin.math.pow
  * Genera un número aleatorio con todas sus cifras distintas,
  * la cantidad de cifras se indica en el constructor (debe ser menor a 10).
  *
- * El constructor sólo crea una instancia de Numero inicializada en 0. Para obtener un valor debe
+ * El constructor sólo crea una instancia de NumeroViejo inicializada en 0. Para obtener un valor debe
  * llamarse al método de instancia [generar].
  *
  * @param length Cantidad de cifras que tendrá el número (hasta 10).
  */
-internal class Numero(private val length: Int) {
+internal class NumeroViejo(private val length: Int) {
 
     private val numArray = IntArray(length)
 
@@ -95,7 +95,7 @@ internal class Numero(private val length: Int) {
         }
 
         /**
-         * Método para verificar si un número cumple con las características de un [Numero],
+         * Método para verificar si un número cumple con las características de un [NumeroViejo],
          * es decir, no tiene cifras repetidas y su longitud es la misma.
          * @param num Número que se quiere comprobar si es válido o no.
          * @param cifras Cantidad de cifras que debería tener [num].

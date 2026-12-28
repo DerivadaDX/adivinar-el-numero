@@ -42,7 +42,7 @@ class Juego : AppCompatActivity() {
     private lateinit var volverAJugar: Button
 
     // Varios
-    private lateinit var numero: Numero
+    private lateinit var numero: NumeroViejo
     private var cifras = 0
     private var numeroGanador = 0L
     private var cantIntentos = 0
@@ -88,7 +88,7 @@ class Juego : AppCompatActivity() {
         cantIntentos = 0
         gano = false
         cifras = 4
-        numero = Numero(cifras)
+        numero = NumeroViejo(cifras)
         numero.generar()
         numeroGanador = numero.numero
         numInput.filters = arrayOf(InputFilter.LengthFilter(cifras))
@@ -103,7 +103,7 @@ class Juego : AppCompatActivity() {
                     val input = strInput.toInt().toLong()
                     gano = input == numeroGanador
                     if (!gano) {
-                        if (!Numero.esValido(input, cifras)) {
+                        if (!NumeroViejo.esValido(input, cifras)) {
                             Mensajes.errorMsg(applicationContext, numeroInvalido)
                         } else {
                             cantIntentos++
@@ -321,7 +321,7 @@ class Juego : AppCompatActivity() {
     private fun reiniciar() {
         gano = false
         cantIntentos = 0
-        numero = Numero(cifras)
+        numero = NumeroViejo(cifras)
         numero.generar()
         numeroGanador = numero.numero
         Resultado.limpiarResultados(numInput, numeros, aciertos, regulares, intentos)
