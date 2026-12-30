@@ -17,5 +17,25 @@ internal value class Numero private constructor(val cifras: String) {
             val numero = Numero(cifras)
             return numero
         }
+
+        fun desde(cifras: String): Numero {
+            val esValido = esValido(cifras)
+            require(esValido) {
+                "El número debe tener $CANTIDAD_DE_CIFRAS cifras distintas y no empezar con cero: $cifras"
+            }
+
+            val numero = Numero(cifras)
+            return numero
+        }
+
+        fun esValido(cifras: String): Boolean {
+            val tieneLaCantidadCorrecta = cifras.length == CANTIDAD_DE_CIFRAS
+            val sonTodosDigitos = cifras.all { it in '0'..'9' }
+            val noEmpiezaConCero = !cifras.startsWith('0')
+            val sonTodasDistintas = cifras.toSet().size == cifras.length
+
+            val esValido = tieneLaCantidadCorrecta && sonTodosDigitos && noEmpiezaConCero && sonTodasDistintas
+            return esValido
+        }
     }
 }

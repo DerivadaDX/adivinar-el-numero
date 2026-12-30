@@ -1,6 +1,9 @@
 package derivadadx.adivinarelnumero.juego
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NumeroTest {
@@ -35,5 +38,68 @@ class NumeroTest {
         val numero = Numero.generar(GeneradorDigitos { digitos.next() })
 
         assertEquals("1023", numero.cifras)
+    }
+
+    @Test
+    fun desde_NumeroValido_UsaLasCifras() {
+        val numero = Numero.desde("1234")
+        assertEquals("1234", numero.cifras)
+    }
+
+    @Test
+    fun desde_NumeroInvalido_LanzaIllegalArgumentException() {
+        val excepcion = assertThrows(IllegalArgumentException::class.java) { Numero.desde("1123") }
+        val mensaje = excepcion.message.orEmpty()
+        val explicaLaRegla = mensaje.contains("debe tener 4 cifras distintas y no empezar con cero")
+
+        assertTrue(explicaLaRegla)
+    }
+
+    @Test
+    fun esValido_SinCifras_DevuelveFalse() {
+        val esValido = Numero.esValido("")
+        assertFalse(esValido)
+    }
+
+    @Test
+    fun esValido_ValorNoNumerico_DevuelveFalse() {
+        val esValido = Numero.esValido("12A4")
+        assertFalse(esValido)
+    }
+
+    @Test
+    fun esValido_MenosCifras_DevuelveFalse() {
+        val esValido = Numero.esValido("123")
+        assertFalse(esValido)
+    }
+
+    @Test
+    fun esValido_MasCifras_DevuelveFalse() {
+        val esValido = Numero.esValido("12345")
+        assertFalse(esValido)
+    }
+
+    @Test
+    fun esValido_CifrasRepetidas_DevuelveFalse() {
+        val esValido = Numero.esValido("1123")
+        assertFalse(esValido)
+    }
+
+    @Test
+    fun esValido_CeroAlPrincipio_DevuelveFalse() {
+        val esValido = Numero.esValido("0123")
+        assertFalse(esValido)
+    }
+
+    @Test
+    fun esValido_CeroNoAlPrincipio_DevuelveTrue() {
+        val esValido = Numero.esValido("1023")
+        assertTrue(esValido)
+    }
+
+    @Test
+    fun esValido_CuatroCifrasDistintas_DevuelveTrue() {
+        val esValido = Numero.esValido("1234")
+        assertTrue(esValido)
     }
 }
