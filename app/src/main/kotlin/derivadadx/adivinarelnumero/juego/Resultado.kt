@@ -19,26 +19,24 @@ internal object Resultado {
         aciertos: TextView,
         regulares: TextView,
         intentos: TextView,
-        numeroGanador: Long,
-        strInput: String,
-        input: Long,
+        propuesta: Numero,
+        pista: Pista,
         cantIntentos: Int
     ) {
-        numeros.text = agregarAlInicio(numeros.text.toString(), strInput)
-        aciertos.text = agregarAlInicio(aciertos.text.toString(), NumeroViejo.aciertos(numeroGanador, input).toString())
-        regulares.text = agregarAlInicio(regulares.text.toString(), NumeroViejo.regulares(numeroGanador, input).toString())
+        numeros.text = agregarAlInicio(numeros.text.toString(), propuesta.cifras)
+        aciertos.text = agregarAlInicio(aciertos.text.toString(), pista.aciertos.toString())
+        regulares.text = agregarAlInicio(regulares.text.toString(), pista.regulares.toString())
         setIntentos(intentos, cantIntentos)
     }
 
     fun ganar(numInput: EditText, hint: String) {
-        numInput.setText("")
         numInput.isEnabled = false
         numInput.hint = hint
     }
 
-    fun menuGanar(intentosFinal: TextView, numeroFinal: TextView, cantIntentos: Int, numero: Long) {
+    fun menuGanar(intentosFinal: TextView, numeroFinal: TextView, cantIntentos: Int, numero: Numero) {
         setIntentos(intentosFinal, cantIntentos)
-        numeroFinal.text = numero.toString()
+        numeroFinal.text = numero.cifras
     }
 
     fun limpiarResultados(

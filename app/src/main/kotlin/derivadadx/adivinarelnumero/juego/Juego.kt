@@ -42,11 +42,7 @@ class Juego : AppCompatActivity() {
     private lateinit var volverAJugar: Button
 
     // Varios
-    private lateinit var numero: NumeroViejo
-    private var cifras = 0
-    private var numeroGanador = 0L
-    private var cantIntentos = 0
-    private var gano = false
+    private lateinit var partida: Partida
     private lateinit var teclado: InputMethodManager
 
     // Animación
@@ -81,90 +77,17 @@ class Juego : AppCompatActivity() {
 
         teclado = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
 
-        val numeroInvalido = getString(R.string.numero_invalido)
-        val debeIngresarUnNumero = getString(R.string.ingresar_numero)
-        val ganarStr = getString(R.string.ganar)
-
-        cantIntentos = 0
-        gano = false
-        cifras = 4
-        numero = NumeroViejo(cifras)
-        numero.generar()
-        numeroGanador = numero.numero
-        numInput.filters = arrayOf(InputFilter.LengthFilter(cifras))
+        partida = crearPartida()
+        numInput.filters = arrayOf(InputFilter.LengthFilter(Numero.CANTIDAD_DE_CIFRAS))
         numInput.requestFocus()
 
         // Ingresar números
         numInput.setOnEditorActionListener { _, actionId, _ ->
-            var handled = false
-            if (actionId == EditorInfo.IME_ACTION_DONE) {
-                try {
-                    val strInput = numInput.text.toString()
-                    val input = strInput.toInt().toLong()
-                    gano = input == numeroGanador
-                    if (!gano) {
-                        if (!NumeroViejo.esValido(input, cifras)) {
-                            Mensajes.errorMsg(applicationContext, numeroInvalido)
-                        } else {
-                            cantIntentos++
-                            numInput.setText("")
-                            Resultado.actualizarResultados(
-                                numeros,
-                                aciertos,
-                                regulares,
-                                intentos,
-                                numeroGanador,
-                                strInput,
-                                input,
-                                cantIntentos
-                            )
-                        }
-                    } else {
-                        cantIntentos++
-                        Resultado.actualizarResultados(
-                            numeros,
-                            aciertos,
-                            regulares,
-                            intentos,
-                            numeroGanador,
-                            strInput,
-                            input,
-                            cantIntentos
-                        )
-                        Resultado.ganar(numInput, ganarStr)
-                        Resultado.menuGanar(intentosFinal, numeroFinal, cantIntentos, numeroGanador)
-                        toogleMenu()
-                        menuTranslate = ObjectAnimator.ofFloat(
-                            menuGanar,
-                            View.Y,
-                            0f,
-                            (rootLayoutHeight / 2 - menuGanarHeight / 2).toFloat()
-                        )
-                        cerrarMenuTranslate = ObjectAnimator.ofFloat(
-                            cerrarMenu,
-                            View.Y,
-                            (-cerrarMenuHeight / 2).toFloat(),
-                            (rootLayoutHeight / 2 - menuGanarHeight / 2 - cerrarMenuHeight / 2).toFloat()
-                        )
-                        volverAJugarTranslate = ObjectAnimator.ofFloat(
-                            volverAJugar,
-                            View.Y,
-                            (menuGanarHeight - volverAJugarHeight / 4).toFloat(),
-                            (rootLayoutHeight / 2 + 3 * volverAJugarHeight / 4).toFloat()
-                        )
-                        menuTranslate.duration = DURACION
-                        cerrarMenuTranslate.duration = DURACION
-                        volverAJugarTranslate.duration = DURACION
-                        menuTranslate.start()
-                        cerrarMenuTranslate.start()
-                        volverAJugarTranslate.start()
-                    }
-                } catch (e: Exception) {
-                    Mensajes.errorMsg(applicationContext, debeIngresarUnNumero)
-                }
-                handled = true
+            val esEnviar = actionId == EditorInfo.IME_ACTION_DONE
+            if (esEnviar) {
+                enviarPropuesta()
             }
-            handled
+            esEnviar
         }
 
         // Animación de botón
@@ -295,6 +218,68 @@ class Juego : AppCompatActivity() {
         cerrarMenu.requestLayout()
     }
 
+    private fun crearPartida(): Partida {
+        val secreto = Numero.generar(DigitosAleatorios)
+        val partida = Partida(secreto)
+        return partida
+    }
+
+    private fun enviarPropuesta() {
+        val texto = numInput.text.toString()
+
+        val estaVacio = texto.isEmpty()
+        if (estaVacio) {
+            val debeIngresarUnNumero: String = getString(R.string.ingresar_numero)
+            Mensajes.errorMsg(applicationContext, debeIngresarUnNumero)
+            return
+        }
+
+        val noEsValido = !Numero.esValido(texto)
+        if (noEsValido) {
+            val numeroInvalido: String = getString(R.string.numero_invalido)
+            Mensajes.errorMsg(applicationContext, numeroInvalido)
+            return
+        }
+
+        val propuesta = Numero.desde(texto)
+        probar(propuesta)
+    }
+
+    private fun probar(propuesta: Numero) {
+        val pista: Pista = partida.probar(propuesta)
+        numInput.setText("")
+        Resultado.actualizarResultados(numeros, aciertos, regulares, intentos, propuesta, pista, partida.intentos)
+
+        if (partida.gano) {
+            mostrarVictoria(propuesta)
+        }
+    }
+
+    private fun mostrarVictoria(numeroGanador: Numero) {
+        val bienHecho: String = getString(R.string.ganar)
+        Resultado.ganar(numInput, bienHecho)
+        Resultado.menuGanar(intentosFinal, numeroFinal, partida.intentos, numeroGanador)
+        toogleMenu()
+
+        val menuInicio = 0f
+        val menuFin = (rootLayoutHeight / 2 - menuGanarHeight / 2).toFloat()
+        val cerrarMenuInicio = (-cerrarMenuHeight / 2).toFloat()
+        val cerrarMenuFin = (rootLayoutHeight / 2 - menuGanarHeight / 2 - cerrarMenuHeight / 2).toFloat()
+        val volverAJugarInicio = (menuGanarHeight - volverAJugarHeight / 4).toFloat()
+        val volverAJugarFin = (rootLayoutHeight / 2 + 3 * volverAJugarHeight / 4).toFloat()
+
+        menuTranslate = ObjectAnimator.ofFloat(menuGanar, View.Y, menuInicio, menuFin)
+        cerrarMenuTranslate = ObjectAnimator.ofFloat(cerrarMenu, View.Y, cerrarMenuInicio, cerrarMenuFin)
+        volverAJugarTranslate = ObjectAnimator.ofFloat(volverAJugar, View.Y, volverAJugarInicio, volverAJugarFin)
+
+        menuTranslate.duration = DURACION
+        cerrarMenuTranslate.duration = DURACION
+        volverAJugarTranslate.duration = DURACION
+        menuTranslate.start()
+        cerrarMenuTranslate.start()
+        volverAJugarTranslate.start()
+    }
+
     private fun mostrarTeclado() {
         numInput.requestFocus()
         teclado.showSoftInput(numInput, InputMethodManager.SHOW_IMPLICIT)
@@ -307,7 +292,7 @@ class Juego : AppCompatActivity() {
     private fun toogleVisibility(view: View) {
         if (view.visibility == View.VISIBLE) {
             view.visibility = View.GONE
-            if (!gano) {
+            if (!partida.gano) {
                 numInput.isEnabled = true
                 mostrarTeclado()
             }
@@ -319,11 +304,7 @@ class Juego : AppCompatActivity() {
     }
 
     private fun reiniciar() {
-        gano = false
-        cantIntentos = 0
-        numero = NumeroViejo(cifras)
-        numero.generar()
-        numeroGanador = numero.numero
+        partida = crearPartida()
         Resultado.limpiarResultados(numInput, numeros, aciertos, regulares, intentos)
         mostrarTeclado()
         if (reiniciar.visibility == View.VISIBLE) {
