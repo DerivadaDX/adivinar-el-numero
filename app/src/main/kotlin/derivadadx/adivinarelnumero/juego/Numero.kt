@@ -8,7 +8,7 @@ internal value class Numero private constructor(val cifras: String) {
         const val CANTIDAD_DE_CIFRAS = 4
 
         fun generar(generador: GeneradorDigitos): Numero {
-            val cifras = generateSequence { generador.siguiente() }
+            val cifras: String = generateSequence { generador.siguiente() }
                 .dropWhile { it == 0 }
                 .distinct()
                 .take(CANTIDAD_DE_CIFRAS)
@@ -19,7 +19,7 @@ internal value class Numero private constructor(val cifras: String) {
         }
 
         fun desde(cifras: String): Numero {
-            val esValido = esValido(cifras)
+            val esValido: Boolean = esValido(cifras)
             require(esValido) {
                 "El número debe tener $CANTIDAD_DE_CIFRAS cifras distintas y no empezar con cero: $cifras"
             }
@@ -30,7 +30,7 @@ internal value class Numero private constructor(val cifras: String) {
 
         fun esValido(cifras: String): Boolean {
             val tieneLaCantidadCorrecta = cifras.length == CANTIDAD_DE_CIFRAS
-            val sonTodosDigitos = cifras.all { it in '0'..'9' }
+            val sonTodosDigitos: Boolean = cifras.all { it in '0'..'9' }
             val noEmpiezaConCero = !cifras.startsWith('0')
             val sonTodasDistintas = cifras.toSet().size == cifras.length
 

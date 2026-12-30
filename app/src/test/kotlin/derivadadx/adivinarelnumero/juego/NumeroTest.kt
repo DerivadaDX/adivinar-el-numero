@@ -49,57 +49,57 @@ class NumeroTest {
     @Test
     fun desde_NumeroInvalido_LanzaIllegalArgumentException() {
         val excepcion = assertThrows(IllegalArgumentException::class.java) { Numero.desde("1123") }
-        val mensaje = excepcion.message.orEmpty()
-        val explicaLaRegla = mensaje.contains("debe tener 4 cifras distintas y no empezar con cero")
+        val mensaje: String = excepcion.message.orEmpty()
+        val explicaLaRegla: Boolean = mensaje.contains("debe tener 4 cifras distintas y no empezar con cero")
 
         assertTrue(explicaLaRegla)
     }
 
     @Test
     fun esValido_SinCifras_DevuelveFalse() {
-        val esValido = Numero.esValido("")
+        val esValido: Boolean = Numero.esValido("")
         assertFalse(esValido)
     }
 
     @Test
     fun esValido_ValorNoNumerico_DevuelveFalse() {
-        val esValido = Numero.esValido("12A4")
+        val esValido: Boolean = Numero.esValido("12A4")
         assertFalse(esValido)
     }
 
     @Test
     fun esValido_MenosCifras_DevuelveFalse() {
-        val esValido = Numero.esValido("123")
+        val esValido: Boolean = Numero.esValido("123")
         assertFalse(esValido)
     }
 
     @Test
     fun esValido_MasCifras_DevuelveFalse() {
-        val esValido = Numero.esValido("12345")
+        val esValido: Boolean = Numero.esValido("12345")
         assertFalse(esValido)
     }
 
     @Test
     fun esValido_CifrasRepetidas_DevuelveFalse() {
-        val esValido = Numero.esValido("1123")
+        val esValido: Boolean = Numero.esValido("1123")
         assertFalse(esValido)
     }
 
     @Test
     fun esValido_CeroAlPrincipio_DevuelveFalse() {
-        val esValido = Numero.esValido("0123")
+        val esValido: Boolean = Numero.esValido("0123")
         assertFalse(esValido)
     }
 
     @Test
     fun esValido_CeroNoAlPrincipio_DevuelveTrue() {
-        val esValido = Numero.esValido("1023")
+        val esValido: Boolean = Numero.esValido("1023")
         assertTrue(esValido)
     }
 
     @Test
     fun esValido_CuatroCifrasDistintas_DevuelveTrue() {
-        val esValido = Numero.esValido("1234")
+        val esValido: Boolean = Numero.esValido("1234")
         assertTrue(esValido)
     }
 }
