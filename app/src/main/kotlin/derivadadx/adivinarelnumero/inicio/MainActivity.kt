@@ -4,11 +4,9 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.view.MotionEvent
 import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import derivadadx.adivinarelnumero.BordesDePantalla
 import derivadadx.adivinarelnumero.Mensajes
 import derivadadx.adivinarelnumero.R
@@ -30,42 +28,12 @@ class MainActivity : AppCompatActivity() {
         instrucciones = findViewById(R.id.instrucciones)
         salir = findViewById(R.id.salir)
 
-        jugar.setOnTouchListener { _, event ->
-            if (event.action == MotionEvent.ACTION_DOWN) {
-                jugar.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_verde_apretado)
-                jugar.setPadding(10, 10, 0, 0)
-            } else if (event.action == MotionEvent.ACTION_UP) {
-                jugar.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_verde_normal)
-            }
-            false
-        }
-
         jugar.setOnClickListener {
             startActivity(Intent(applicationContext, Juego::class.java))
         }
 
-        instrucciones.setOnTouchListener { _, event ->
-            if (event.action == MotionEvent.ACTION_DOWN) {
-                instrucciones.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_azul_apretado)
-                instrucciones.setPadding(10, 10, 0, 0)
-            } else if (event.action == MotionEvent.ACTION_UP) {
-                instrucciones.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_azul_normal)
-            }
-            false
-        }
-
         instrucciones.setOnClickListener {
             startActivity(Intent(applicationContext, Instrucciones::class.java))
-        }
-
-        salir.setOnTouchListener { _, event ->
-            if (event.action == MotionEvent.ACTION_DOWN) {
-                salir.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_rojo_apretado)
-                salir.setPadding(10, 10, 0, 0)
-            } else if (event.action == MotionEvent.ACTION_UP) {
-                salir.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_rojo_normal)
-            }
-            false
         }
 
         salir.setOnClickListener {

@@ -4,7 +4,6 @@ import android.animation.ObjectAnimator
 import android.content.Context
 import android.os.Bundle
 import android.text.InputFilter
-import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
@@ -13,7 +12,6 @@ import android.widget.EditText
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import derivadadx.adivinarelnumero.BordesDePantalla
 import derivadadx.adivinarelnumero.Mensajes
 import derivadadx.adivinarelnumero.R
@@ -88,49 +86,6 @@ class Juego : AppCompatActivity() {
                 enviarPropuesta()
             }
             esEnviar
-        }
-
-        // Animación de botón
-        mostrarReiniciar.setOnTouchListener { _, event ->
-            if (event.action == MotionEvent.ACTION_DOWN) {
-                mostrarReiniciar.background =
-                    ContextCompat.getDrawable(applicationContext, R.drawable.boton_negro_apretado)
-                mostrarReiniciar.setPadding(10, 10, 0, 0)
-            } else if (event.action == MotionEvent.ACTION_UP) {
-                mostrarReiniciar.background =
-                    ContextCompat.getDrawable(applicationContext, R.drawable.boton_negro_normal)
-            }
-            false
-        }
-
-        reiniciar.setOnTouchListener { _, event ->
-            if (event.action == MotionEvent.ACTION_DOWN) {
-                reiniciar.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_rojo_apretado)
-                reiniciar.setPadding(10, 10, 0, 0)
-            } else if (event.action == MotionEvent.ACTION_UP) {
-                reiniciar.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_rojo_normal)
-            }
-            false
-        }
-
-        cerrarMenu.setOnTouchListener { _, event ->
-            if (event.action == MotionEvent.ACTION_DOWN) {
-                cerrarMenu.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_rojo_apretado)
-                cerrarMenu.setPadding(10, 10, 0, 0)
-            } else if (event.action == MotionEvent.ACTION_UP) {
-                cerrarMenu.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_rojo_normal)
-            }
-            false
-        }
-
-        volverAJugar.setOnTouchListener { _, event ->
-            if (event.action == MotionEvent.ACTION_DOWN) {
-                volverAJugar.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_verde_apretado)
-                volverAJugar.setPadding(10, 10, 0, 0)
-            } else if (event.action == MotionEvent.ACTION_UP) {
-                volverAJugar.background = ContextCompat.getDrawable(applicationContext, R.drawable.boton_verde_normal)
-            }
-            false
         }
 
         // Acciones de botones
@@ -332,7 +287,6 @@ class Juego : AppCompatActivity() {
     }
 
     private companion object {
-
         const val DURACION = 500L
     }
 }

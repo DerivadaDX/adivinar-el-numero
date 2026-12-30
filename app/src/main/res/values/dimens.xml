@@ -27,5 +27,7 @@
 
     <!-- Medidas de botones -->
     <dimen name="sombra">10px</dimen>
+    <dimen name="scroll_texto_apretado">-10px</dimen>
+    <dimen name="elevacion_boton">2dp</dimen>
     <dimen name="boton_apretado">1dp</dimen>
 </resources>
