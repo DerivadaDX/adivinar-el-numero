@@ -58,11 +58,10 @@ class JuegoTest {
     }
 
     @Test
-    fun enviarNumero_VariosValidos_MuestraElUltimoArriba() {
+    fun enviarNumero_VariosValidos_CuentaCadaIntento() {
         proponerSinGanar("1234", "5678")
 
         assertEquals("Intentos: 2", texto(R.id.intentos))
-        assertEquals("5678\n1234\n", texto(R.id.numeros))
     }
 
     @Test

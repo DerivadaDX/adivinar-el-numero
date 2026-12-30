@@ -25,9 +25,6 @@ class Juego : AppCompatActivity() {
 
     // TextView
     private lateinit var intentos: TextView
-    private lateinit var numeros: TextView
-    private lateinit var aciertos: TextView
-    private lateinit var regulares: TextView
     private lateinit var intentosFinal: TextView
     private lateinit var numeroFinal: TextView
 
@@ -43,6 +40,7 @@ class Juego : AppCompatActivity() {
 
     // Varios
     private lateinit var partida: Partida
+    private lateinit var tabla: TablaResultados
     private lateinit var teclado: InputMethodManager
 
     // Animación
@@ -61,9 +59,6 @@ class Juego : AppCompatActivity() {
 
         numInput = findViewById(R.id.numInput)
         intentos = findViewById(R.id.intentos)
-        numeros = findViewById(R.id.numeros)
-        aciertos = findViewById(R.id.aciertos)
-        regulares = findViewById(R.id.regulares)
         intentosFinal = findViewById(R.id.intentos_final)
         numeroFinal = findViewById(R.id.numero_final)
 
@@ -74,6 +69,11 @@ class Juego : AppCompatActivity() {
         reiniciar = findViewById(R.id.reiniciar)
         cerrarMenu = findViewById(R.id.cerrar_menu_ganar)
         volverAJugar = findViewById(R.id.volver_a_jugar)
+
+        val numeros: TextView = findViewById(R.id.numeros)
+        val aciertos: TextView = findViewById(R.id.aciertos)
+        val regulares: TextView = findViewById(R.id.regulares)
+        tabla = TablaResultados(numeros, aciertos, regulares)
 
         teclado = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
 
@@ -248,7 +248,8 @@ class Juego : AppCompatActivity() {
     private fun probar(propuesta: Numero) {
         val pista: Pista = partida.probar(propuesta)
         numInput.setText("")
-        Resultado.actualizarResultados(numeros, aciertos, regulares, intentos, propuesta, pista, partida.intentos)
+        tabla.agregar(propuesta, pista)
+        actualizarIntentos(intentos)
 
         if (partida.gano) {
             mostrarVictoria(propuesta)
@@ -257,8 +258,10 @@ class Juego : AppCompatActivity() {
 
     private fun mostrarVictoria(numeroGanador: Numero) {
         val bienHecho: String = getString(R.string.ganar)
-        Resultado.ganar(numInput, bienHecho)
-        Resultado.menuGanar(intentosFinal, numeroFinal, partida.intentos, numeroGanador)
+        numInput.isEnabled = false
+        numInput.hint = bienHecho
+        numeroFinal.text = numeroGanador.cifras
+        actualizarIntentos(intentosFinal)
         toogleMenu()
 
         val menuInicio = 0f
@@ -278,6 +281,11 @@ class Juego : AppCompatActivity() {
         menuTranslate.start()
         cerrarMenuTranslate.start()
         volverAJugarTranslate.start()
+    }
+
+    private fun actualizarIntentos(vista: TextView) {
+        val texto = "Intentos: ${partida.intentos}"
+        vista.text = texto
     }
 
     private fun mostrarTeclado() {
@@ -305,7 +313,11 @@ class Juego : AppCompatActivity() {
 
     private fun reiniciar() {
         partida = crearPartida()
-        Resultado.limpiarResultados(numInput, numeros, aciertos, regulares, intentos)
+        numInput.setHint(R.string.numInput)
+        numInput.isEnabled = true
+        numInput.setText("")
+        tabla.limpiar()
+        actualizarIntentos(intentos)
         mostrarTeclado()
         if (reiniciar.visibility == View.VISIBLE) {
             reiniciar.visibility = View.GONE
