@@ -1,6 +1,5 @@
 package derivadadx.adivinarelnumero.juego
 
-import android.content.Context
 import android.os.Bundle
 import android.text.InputFilter
 import android.view.View
@@ -8,9 +7,9 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.EditText
-import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import derivadadx.adivinarelnumero.BordesDePantalla
 import derivadadx.adivinarelnumero.Mensajes
@@ -18,81 +17,51 @@ import derivadadx.adivinarelnumero.R
 
 class Juego : AppCompatActivity() {
 
-    // EditText
-    private lateinit var numInput: EditText
-
-    // TextView
+    private lateinit var pantalla: View
+    private lateinit var campoNumero: EditText
     private lateinit var intentos: TextView
-
-    // RelativeLayout
-    private lateinit var juego: RelativeLayout
-
-    // Button
-    private lateinit var mostrarReiniciar: Button
-    private lateinit var reiniciar: Button
-
-    // Varios
-    private lateinit var partida: Partida
+    private lateinit var botonMenu: Button
+    private lateinit var botonReiniciar: Button
     private lateinit var tabla: TablaResultados
     private lateinit var menuGanar: MenuGanar
     private lateinit var teclado: InputMethodManager
+    private lateinit var partida: Partida
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_juego)
-        BordesDePantalla.ajustar(this, findViewById<View>(R.id.juego))
 
-        numInput = findViewById(R.id.numInput)
+        pantalla = findViewById(R.id.juego)
+        campoNumero = findViewById(R.id.numInput)
         intentos = findViewById(R.id.intentos)
-
-        juego = findViewById(R.id.juego)
-
-        mostrarReiniciar = findViewById(R.id.menu_juego)
-        reiniciar = findViewById(R.id.reiniciar)
-
-        val numeros: TextView = findViewById(R.id.numeros)
-        val aciertos: TextView = findViewById(R.id.aciertos)
-        val regulares: TextView = findViewById(R.id.regulares)
-        tabla = TablaResultados(numeros, aciertos, regulares)
+        botonMenu = findViewById(R.id.menu_juego)
+        botonReiniciar = findViewById(R.id.reiniciar)
+        tabla = crearTabla()
         menuGanar = MenuGanar(
-            pantalla = juego,
-            alCerrar = { mostrarReiniciar.isEnabled = true },
+            pantalla = pantalla,
+            alCerrar = { botonMenu.isEnabled = true },
             alVolverAJugar = { reiniciar() }
         )
-
-        teclado = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-
+        teclado = getSystemService(InputMethodManager::class.java)
         partida = crearPartida()
-        numInput.filters = arrayOf(InputFilter.LengthFilter(Numero.CANTIDAD_DE_CIFRAS))
-        numInput.requestFocus()
 
-        // Ingresar números
-        numInput.setOnEditorActionListener { _, actionId, _ ->
-            val esEnviar = actionId == EditorInfo.IME_ACTION_DONE
-            if (esEnviar) {
-                enviarPropuesta()
-            }
-            esEnviar
-        }
-
-        // Acciones de botones
-        mostrarReiniciar.setOnClickListener { toogleVisibility(reiniciar) }
-
-        reiniciar.setOnClickListener { reiniciar() }
+        BordesDePantalla.ajustar(this, pantalla)
+        prepararCampoNumero()
+        botonMenu.setOnClickListener { alternarBotonReiniciar() }
+        botonReiniciar.setOnClickListener { reiniciar() }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
+        ajustarTamaños()
+    }
 
-        mostrarReiniciar.updateLayoutParams {
-            width = mostrarReiniciar.height
-        }
-
-        val anchoReiniciar = 3 * juego.width / 8
-        reiniciar.updateLayoutParams {
-            width = anchoReiniciar
-            height = anchoReiniciar / 2
-        }
+    private fun crearTabla(): TablaResultados {
+        val numeros: TextView = findViewById(R.id.numeros)
+        val aciertos: TextView = findViewById(R.id.aciertos)
+        val regulares: TextView = findViewById(R.id.regulares)
+        val tabla = TablaResultados(numeros, aciertos, regulares)
+        return tabla
     }
 
     private fun crearPartida(): Partida {
@@ -101,8 +70,34 @@ class Juego : AppCompatActivity() {
         return partida
     }
 
+    private fun prepararCampoNumero() {
+        val limiteDeCifras = InputFilter.LengthFilter(Numero.CANTIDAD_DE_CIFRAS)
+        campoNumero.filters = arrayOf(limiteDeCifras)
+        campoNumero.requestFocus()
+
+        campoNumero.setOnEditorActionListener { _, actionId, _ ->
+            val esEnviar = actionId == EditorInfo.IME_ACTION_DONE
+            if (esEnviar) {
+                enviarPropuesta()
+            }
+            esEnviar
+        }
+    }
+
+    private fun ajustarTamaños() {
+        botonMenu.updateLayoutParams {
+            width = botonMenu.height
+        }
+
+        val anchoReiniciar = 3 * pantalla.width / 8
+        botonReiniciar.updateLayoutParams {
+            width = anchoReiniciar
+            height = anchoReiniciar / 2
+        }
+    }
+
     private fun enviarPropuesta() {
-        val texto = numInput.text.toString()
+        val texto = campoNumero.text.toString()
 
         val estaVacio = texto.isEmpty()
         if (estaVacio) {
@@ -124,7 +119,7 @@ class Juego : AppCompatActivity() {
 
     private fun probar(propuesta: Numero) {
         val pista: Pista = partida.probar(propuesta)
-        numInput.setText("")
+        campoNumero.setText("")
         tabla.agregar(propuesta, pista)
         actualizarIntentos()
 
@@ -134,14 +129,56 @@ class Juego : AppCompatActivity() {
     }
 
     private fun mostrarVictoria(numeroGanador: Numero) {
-        val bienHecho: String = getString(R.string.ganar)
-        numInput.isEnabled = false
-        numInput.hint = bienHecho
-        mostrarReiniciar.isEnabled = false
-        ocultarTeclado()
+        impedirIngreso()
+        campoNumero.setHint(R.string.ganar)
+        botonMenu.isEnabled = false
 
         val textoIntentos = crearTextoIntentos()
         menuGanar.mostrar(numeroGanador, textoIntentos)
+    }
+
+    private fun reiniciar() {
+        partida = crearPartida()
+        tabla.limpiar()
+        actualizarIntentos()
+
+        botonReiniciar.isVisible = false
+        botonMenu.isEnabled = true
+        campoNumero.setText("")
+        campoNumero.setHint(R.string.numInput)
+        permitirIngreso()
+    }
+
+    private fun alternarBotonReiniciar() {
+        if (botonReiniciar.isVisible) {
+            ocultarBotonReiniciar()
+            return
+        }
+
+        mostrarBotonReiniciar()
+    }
+
+    private fun mostrarBotonReiniciar() {
+        botonReiniciar.isVisible = true
+        impedirIngreso()
+    }
+
+    private fun ocultarBotonReiniciar() {
+        botonReiniciar.isVisible = false
+        if (!partida.gano) {
+            permitirIngreso()
+        }
+    }
+
+    private fun permitirIngreso() {
+        campoNumero.isEnabled = true
+        campoNumero.requestFocus()
+        teclado.showSoftInput(campoNumero, InputMethodManager.SHOW_IMPLICIT)
+    }
+
+    private fun impedirIngreso() {
+        campoNumero.isEnabled = false
+        teclado.hideSoftInputFromWindow(campoNumero.windowToken, 0)
     }
 
     private fun actualizarIntentos() {
@@ -152,42 +189,5 @@ class Juego : AppCompatActivity() {
     private fun crearTextoIntentos(): String {
         val texto = "Intentos: ${partida.intentos}"
         return texto
-    }
-
-    private fun mostrarTeclado() {
-        numInput.requestFocus()
-        teclado.showSoftInput(numInput, InputMethodManager.SHOW_IMPLICIT)
-    }
-
-    private fun ocultarTeclado() {
-        teclado.hideSoftInputFromWindow(numInput.windowToken, 0)
-    }
-
-    private fun toogleVisibility(view: View) {
-        if (view.visibility == View.VISIBLE) {
-            view.visibility = View.GONE
-            if (!partida.gano) {
-                numInput.isEnabled = true
-                mostrarTeclado()
-            }
-        } else {
-            view.visibility = View.VISIBLE
-            numInput.isEnabled = false
-            ocultarTeclado()
-        }
-    }
-
-    private fun reiniciar() {
-        partida = crearPartida()
-        mostrarReiniciar.isEnabled = true
-        numInput.setHint(R.string.numInput)
-        numInput.isEnabled = true
-        numInput.setText("")
-        tabla.limpiar()
-        actualizarIntentos()
-        mostrarTeclado()
-        if (reiniciar.visibility == View.VISIBLE) {
-            reiniciar.visibility = View.GONE
-        }
     }
 }
