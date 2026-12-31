@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
+import derivadadx.adivinarelnumero.BuildConfig
 import derivadadx.adivinarelnumero.R
 import derivadadx.adivinarelnumero.model.DigitosAleatorios
 import derivadadx.adivinarelnumero.model.Numero
@@ -70,9 +71,22 @@ class Juego : AppCompatActivity() {
     }
 
     private fun crearPartida(): Partida {
-        val secreto = Numero.generar(DigitosAleatorios)
+        val secreto: Numero = elegirSecreto()
         val partida = Partida(secreto)
         return partida
+    }
+
+    private fun elegirSecreto(): Numero {
+        if (BuildConfig.DEBUG) {
+            val cifras: String? = intent.getStringExtra(SECRETO)
+            if (cifras != null) {
+                val secretoElegido = Numero.desde(cifras)
+                return secretoElegido
+            }
+        }
+
+        val secreto = Numero.generar(DigitosAleatorios)
+        return secreto
     }
 
     private fun prepararCampoNumero() {
@@ -192,5 +206,9 @@ class Juego : AppCompatActivity() {
     private fun crearTextoIntentos(): String {
         val texto: String = getString(R.string.intentos, partida.intentos)
         return texto
+    }
+
+    internal companion object {
+        const val SECRETO = "secreto"
     }
 }

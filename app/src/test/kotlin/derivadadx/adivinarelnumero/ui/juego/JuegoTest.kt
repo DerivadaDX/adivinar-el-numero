@@ -1,11 +1,15 @@
 package derivadadx.adivinarelnumero.ui.juego
 
+import android.content.Context
+import android.content.Intent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
 import derivadadx.adivinarelnumero.R
+import derivadadx.adivinarelnumero.model.Numero
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -25,7 +29,11 @@ class JuegoTest {
 
     @Before
     fun abrirPantalla() {
-        escenario = ActivityScenario.launch(Juego::class.java)
+        val contexto: Context = ApplicationProvider.getApplicationContext()
+        val secreto = Numero.desde(SECRETO)
+        val intent: Intent = Juego.crearIntent(contexto, secreto)
+
+        escenario = ActivityScenario.launch(intent)
         escenario.onActivity { pantalla = it }
     }
 
@@ -40,6 +48,15 @@ class JuegoTest {
     }
 
     @Test
+    fun abrir_SinSecreto_EmpiezaSinIntentosNiResultados() {
+        ActivityScenario.launch(Juego::class.java).use { escenario ->
+            escenario.onActivity { pantalla = it }
+
+            assertPartidaNueva()
+        }
+    }
+
+    @Test
     fun ingresarNumero_MasDeCuatroCifras_ConservaLasPrimerasCuatro() {
         campo().setText("12345")
 
@@ -48,10 +65,12 @@ class JuegoTest {
 
     @Test
     fun enviarNumero_Valido_SumaUnIntentoYVaciaElCampo() {
-        proponerSinGanar("1234")
+        proponer("1234")
 
         assertEquals("Intentos: 1", texto(R.id.intentos))
         assertEquals("1234", ultimaFila(R.id.numeros))
+        assertEquals("1", ultimaFila(R.id.aciertos))
+        assertEquals("2", ultimaFila(R.id.regulares))
         assertEquals("", texto(R.id.campo_numero))
         assertTrue(campo().isEnabled)
         assertNull(ShadowToast.getLatestToast())
@@ -59,7 +78,8 @@ class JuegoTest {
 
     @Test
     fun enviarNumero_VariosValidos_CuentaCadaIntento() {
-        proponerSinGanar("1234", "5678")
+        proponer("1234")
+        proponer("5678")
 
         assertEquals("Intentos: 2", texto(R.id.intentos))
     }
@@ -86,15 +106,16 @@ class JuegoTest {
 
     @Test
     fun ganar_PartidaCompleta_MuestraElNumeroYLosIntentos() {
-        val victoria = ganar()
+        proponer("1234")
+        ganar()
 
         assertTrue(seVe(R.id.menu_ganar))
         assertTrue(seVe(R.id.boton_volver_a_jugar))
         assertTrue(seVe(R.id.boton_cerrar_menu_ganar))
-        assertEquals(victoria.numero, texto(R.id.numero_final))
-        assertEquals("Intentos: ${victoria.intentos}", texto(R.id.intentos_final))
-        assertEquals("Intentos: ${victoria.intentos}", texto(R.id.intentos))
-        assertEquals(victoria.numero, ultimaFila(R.id.numeros))
+        assertEquals(SECRETO, texto(R.id.numero_final))
+        assertEquals("Intentos: 2", texto(R.id.intentos_final))
+        assertEquals("Intentos: 2", texto(R.id.intentos))
+        assertEquals(SECRETO, ultimaFila(R.id.numeros))
         assertEquals("4", ultimaFila(R.id.aciertos))
         assertEquals("0", ultimaFila(R.id.regulares))
         assertNull(ShadowToast.getLatestToast())
@@ -124,23 +145,23 @@ class JuegoTest {
         ganar()
         tocar(R.id.boton_volver_a_jugar)
 
-        val victoria = ganar()
+        ganar()
 
-        assertEquals(victoria.numero, texto(R.id.numero_final))
-        assertEquals("Intentos: ${victoria.intentos}", texto(R.id.intentos_final))
+        assertEquals(SECRETO, texto(R.id.numero_final))
+        assertEquals("Intentos: 1", texto(R.id.intentos_final))
     }
 
     @Test
     fun cerrarMenuGanar_DespuesDeGanar_DejaLosResultadosALaVista() {
-        val victoria = ganar()
+        ganar()
 
         tocar(R.id.boton_cerrar_menu_ganar)
 
         assertFalse(seVe(R.id.menu_ganar))
         assertFalse(seVe(R.id.boton_volver_a_jugar))
         assertFalse(seVe(R.id.boton_cerrar_menu_ganar))
-        assertEquals(victoria.numero, ultimaFila(R.id.numeros))
-        assertEquals("Intentos: ${victoria.intentos}", texto(R.id.intentos))
+        assertEquals(SECRETO, ultimaFila(R.id.numeros))
+        assertEquals("Intentos: 1", texto(R.id.intentos))
         assertFalse(campo().isEnabled)
     }
 
@@ -165,7 +186,7 @@ class JuegoTest {
 
     @Test
     fun menuJuego_AbrirYCerrar_ContinuaLaPartida() {
-        proponerSinGanar("1234")
+        proponer("1234")
 
         tocar(R.id.boton_menu)
         tocar(R.id.boton_menu)
@@ -191,7 +212,8 @@ class JuegoTest {
 
     @Test
     fun reiniciar_ConIntentosHechos_EmpiezaOtraPartida() {
-        proponerSinGanar("1234", "5678")
+        proponer("1234")
+        proponer("5678")
 
         tocar(R.id.boton_menu)
         tocar(R.id.boton_reiniciar)
@@ -229,48 +251,9 @@ class JuegoTest {
         campo().onEditorAction(EditorInfo.IME_ACTION_DONE)
     }
 
-    private fun proponerSinGanar(vararg propuestas: String) {
-        do {
-            for (propuesta in propuestas) {
-                proponer(propuesta)
-                if (seVe(R.id.menu_ganar)) {
-                    break
-                }
-            }
-            val gano = seVe(R.id.menu_ganar)
-            if (gano) {
-                tocar(R.id.boton_volver_a_jugar)
-            }
-        } while (gano)
+    private fun ganar() {
+        proponer(SECRETO)
     }
-
-    private fun ganar(): Victoria {
-        var candidatos = numerosPosibles()
-        var intentos = 0
-        while (candidatos.isNotEmpty()) {
-            val propuesta = candidatos.first()
-            proponer(propuesta)
-            intentos++
-            if (seVe(R.id.menu_ganar)) {
-                return Victoria(propuesta, intentos)
-            }
-            val aciertos = ultimaFila(R.id.aciertos).toInt()
-            val regulares = ultimaFila(R.id.regulares).toInt()
-            candidatos = candidatos.filter {
-                it != propuesta &&
-                    aciertos(it, propuesta) == aciertos &&
-                    cifrasEnComun(it, propuesta) == aciertos + regulares
-            }
-        }
-        throw AssertionError("Los aciertos y regulares mostrados no corresponden a ningún número")
-    }
-
-    private fun numerosPosibles() = (1000..9999).map { it.toString() }.filter { it.toSet().size == CIFRAS }
-
-    private fun aciertos(unNumero: String, otroNumero: String) =
-        unNumero.indices.count { unNumero[it] == otroNumero[it] }
-
-    private fun cifrasEnComun(unNumero: String, otroNumero: String) = unNumero.count { it in otroNumero }
 
     private fun tocar(id: Int) {
         assertTrue("El botón no se ve", seVe(id))
@@ -288,11 +271,9 @@ class JuegoTest {
 
     private fun ultimaFila(id: Int) = texto(id).split("\n").first()
 
-    private class Victoria(val numero: String, val intentos: Int)
-
     private companion object {
 
-        const val CIFRAS = 4
+        const val SECRETO = "1325"
         const val NUMERO_INVALIDO = "El número ingresado no es un número válido"
         const val DEBE_INGRESAR_UN_NUMERO = "Debe ingresar un número"
     }
