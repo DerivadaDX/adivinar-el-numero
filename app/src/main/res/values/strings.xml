@@ -13,7 +13,6 @@
     <!-- Pantalla del juego -->
     <string name="intentos">Intentos: 0</string>
     <string name="numInput">Ingrese su número</string>
-    <string name="verificar">Verificar</string>
     <string name="columna_numero">Números</string>
     <string name="columna_aciertos">Aciertos</string>
     <string name="columna_regular">Regulares</string>
@@ -39,5 +38,4 @@
         el resultado será de \"1 acierto\", ya que el \"5\" es parte del número a adivinar y se encuentran ambos en la misma posición.\n
     \n¡El número tiene todas sus cifras distintas y no empieza con 0!
     </string>
-    <string name="explicacion">¡El número tiene todas sus cifras distintas y no empieza con 0!</string>
 </resources>

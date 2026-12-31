@@ -21,6 +21,13 @@ android {
         }
     }
 
+    lint {
+        warningsAsErrors = true
+        // Avisan que salió una versión nueva: no tienen que hacer fallar CI sin que cambie el código.
+        informational +=
+            listOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable", "OldTargetApi")
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true

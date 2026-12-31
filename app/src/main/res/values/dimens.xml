@@ -3,24 +3,19 @@
     <dimen name="corner_radius_chico">4dp</dimen>
 
     <dimen name="margin_4">4dp</dimen>
-    <dimen name="padding_4">4dp</dimen>
     <dimen name="margin_8">8dp</dimen>
     <dimen name="padding_8">8dp</dimen>
     <dimen name="margin_16">16dp</dimen>
     <dimen name="padding_16">16dp</dimen>
-    <dimen name="bottom_button_padding">5px</dimen>
+    <dimen name="bottom_button_padding">2dp</dimen>
 
-    <dimen name="stroke_width">2dp</dimen>
     <dimen name="thin_stroke">1dp</dimen>
 
     <dimen name="title_size">40sp</dimen>
     <dimen name="normal_text_size_hdpi">16sp</dimen>
-    <dimen name="normal_text_size_mdpi">12sp</dimen>
     <dimen name="big_text_size_hdpi">20sp</dimen>
-    <dimen name="big_text_size_mdpi">16sp</dimen>
 
-    <dimen name="sombra">10px</dimen>
-    <dimen name="scroll_texto_apretado">-10px</dimen>
+    <dimen name="sombra">4dp</dimen>
+    <dimen name="scroll_texto_apretado">-4dp</dimen>
     <dimen name="elevacion_boton">2dp</dimen>
-    <dimen name="boton_apretado">1dp</dimen>
 </resources>

@@ -5,14 +5,15 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="@dimen/padding_8"
-    tools:context="derivadadx.adivinarelnumero.instrucciones.Instrucciones"
-    android:background="@drawable/img_fondo">
+    tools:context="derivadadx.adivinarelnumero.instrucciones.Instrucciones">
 
+    <!-- Se ignora UselessParent porque el contenedor evita que las barras del sistema tapen el recuadro. -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="@dimen/padding_16"
-        android:background="@drawable/borde_negro">
+        android:background="@drawable/borde_negro"
+        tools:ignore="UselessParent">
 
         <TextView
             android:layout_width="match_parent"
