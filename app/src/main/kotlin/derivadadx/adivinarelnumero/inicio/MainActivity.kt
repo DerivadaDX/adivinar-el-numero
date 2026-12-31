@@ -20,11 +20,11 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val pantalla: View = findViewById(R.id.main)
-        val botonJugar: Button = findViewById(R.id.jugar)
-        val botonInstrucciones: Button = findViewById(R.id.instrucciones)
-        val botonSalir: Button = findViewById(R.id.salir)
-        val enlacePrivacidad: TextView = findViewById(R.id.politica_de_privacidad)
+        val pantalla: View = findViewById(R.id.pantalla_inicio)
+        val botonJugar: Button = findViewById(R.id.boton_jugar)
+        val botonInstrucciones: Button = findViewById(R.id.boton_instrucciones)
+        val botonSalir: Button = findViewById(R.id.boton_salir)
+        val enlacePrivacidad: TextView = findViewById(R.id.enlace_privacidad)
 
         BordesDePantalla.ajustar(this, pantalla)
         botonJugar.setOnClickListener { abrirJuego() }

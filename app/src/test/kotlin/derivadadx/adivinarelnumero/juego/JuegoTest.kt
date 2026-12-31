@@ -43,7 +43,7 @@ class JuegoTest {
     fun ingresarNumero_MasDeCuatroCifras_ConservaLasPrimerasCuatro() {
         campo().setText("12345")
 
-        assertEquals("1234", texto(R.id.numInput))
+        assertEquals("1234", texto(R.id.campo_numero))
     }
 
     @Test
@@ -52,7 +52,7 @@ class JuegoTest {
 
         assertEquals("Intentos: 1", texto(R.id.intentos))
         assertEquals("1234", ultimaFila(R.id.numeros))
-        assertEquals("", texto(R.id.numInput))
+        assertEquals("", texto(R.id.campo_numero))
         assertTrue(campo().isEnabled)
         assertNull(ShadowToast.getLatestToast())
     }
@@ -89,8 +89,8 @@ class JuegoTest {
         val victoria = ganar()
 
         assertTrue(seVe(R.id.menu_ganar))
-        assertTrue(seVe(R.id.volver_a_jugar))
-        assertTrue(seVe(R.id.cerrar_menu_ganar))
+        assertTrue(seVe(R.id.boton_volver_a_jugar))
+        assertTrue(seVe(R.id.boton_cerrar_menu_ganar))
         assertEquals(victoria.numero, texto(R.id.numero_final))
         assertEquals("Intentos: ${victoria.intentos}", texto(R.id.intentos_final))
         assertEquals("Intentos: ${victoria.intentos}", texto(R.id.intentos))
@@ -105,16 +105,16 @@ class JuegoTest {
         ganar()
 
         assertFalse(campo().isEnabled)
-        assertEquals("", texto(R.id.numInput))
+        assertEquals("", texto(R.id.campo_numero))
         assertEquals("¡Bien hecho!", campo().hint.toString())
-        assertFalse(vista(R.id.menu_juego).isEnabled)
+        assertFalse(vista(R.id.boton_menu).isEnabled)
     }
 
     @Test
     fun volverAJugar_DespuesDeGanar_EmpiezaOtraPartida() {
         ganar()
 
-        tocar(R.id.volver_a_jugar)
+        tocar(R.id.boton_volver_a_jugar)
 
         assertPartidaNueva()
     }
@@ -122,7 +122,7 @@ class JuegoTest {
     @Test
     fun volverAJugar_DespuesDeGanar_SePuedeGanarOtraVez() {
         ganar()
-        tocar(R.id.volver_a_jugar)
+        tocar(R.id.boton_volver_a_jugar)
 
         val victoria = ganar()
 
@@ -134,11 +134,11 @@ class JuegoTest {
     fun cerrarMenuGanar_DespuesDeGanar_DejaLosResultadosALaVista() {
         val victoria = ganar()
 
-        tocar(R.id.cerrar_menu_ganar)
+        tocar(R.id.boton_cerrar_menu_ganar)
 
         assertFalse(seVe(R.id.menu_ganar))
-        assertFalse(seVe(R.id.volver_a_jugar))
-        assertFalse(seVe(R.id.cerrar_menu_ganar))
+        assertFalse(seVe(R.id.boton_volver_a_jugar))
+        assertFalse(seVe(R.id.boton_cerrar_menu_ganar))
         assertEquals(victoria.numero, ultimaFila(R.id.numeros))
         assertEquals("Intentos: ${victoria.intentos}", texto(R.id.intentos))
         assertFalse(campo().isEnabled)
@@ -147,19 +147,19 @@ class JuegoTest {
     @Test
     fun reiniciar_DespuesDeCerrarMenuGanar_EmpiezaOtraPartida() {
         ganar()
-        tocar(R.id.cerrar_menu_ganar)
+        tocar(R.id.boton_cerrar_menu_ganar)
 
-        tocar(R.id.menu_juego)
-        tocar(R.id.reiniciar)
+        tocar(R.id.boton_menu)
+        tocar(R.id.boton_reiniciar)
 
         assertPartidaNueva()
     }
 
     @Test
     fun menuJuego_Abrir_MuestraReiniciarYDeshabilitaElCampo() {
-        tocar(R.id.menu_juego)
+        tocar(R.id.boton_menu)
 
-        assertTrue(seVe(R.id.reiniciar))
+        assertTrue(seVe(R.id.boton_reiniciar))
         assertFalse(campo().isEnabled)
     }
 
@@ -167,10 +167,10 @@ class JuegoTest {
     fun menuJuego_AbrirYCerrar_ContinuaLaPartida() {
         proponerSinGanar("1234")
 
-        tocar(R.id.menu_juego)
-        tocar(R.id.menu_juego)
+        tocar(R.id.boton_menu)
+        tocar(R.id.boton_menu)
 
-        assertFalse(seVe(R.id.reiniciar))
+        assertFalse(seVe(R.id.boton_reiniciar))
         assertTrue(campo().isEnabled)
         assertTrue(campo().isFocused)
         assertEquals("Intentos: 1", texto(R.id.intentos))
@@ -180,12 +180,12 @@ class JuegoTest {
     @Test
     fun menuJuego_AbrirYCerrarDespuesDeGanar_NoPermiteSeguirJugando() {
         ganar()
-        tocar(R.id.cerrar_menu_ganar)
+        tocar(R.id.boton_cerrar_menu_ganar)
 
-        tocar(R.id.menu_juego)
-        tocar(R.id.menu_juego)
+        tocar(R.id.boton_menu)
+        tocar(R.id.boton_menu)
 
-        assertFalse(seVe(R.id.reiniciar))
+        assertFalse(seVe(R.id.boton_reiniciar))
         assertFalse(campo().isEnabled)
     }
 
@@ -193,8 +193,8 @@ class JuegoTest {
     fun reiniciar_ConIntentosHechos_EmpiezaOtraPartida() {
         proponerSinGanar("1234", "5678")
 
-        tocar(R.id.menu_juego)
-        tocar(R.id.reiniciar)
+        tocar(R.id.boton_menu)
+        tocar(R.id.boton_reiniciar)
 
         assertPartidaNueva()
     }
@@ -204,15 +204,15 @@ class JuegoTest {
         assertEquals("", texto(R.id.numeros))
         assertEquals("", texto(R.id.aciertos))
         assertEquals("", texto(R.id.regulares))
-        assertEquals("", texto(R.id.numInput))
+        assertEquals("", texto(R.id.campo_numero))
         assertEquals("Ingrese su número", campo().hint.toString())
         assertTrue(campo().isEnabled)
         assertTrue(campo().isFocused)
-        assertTrue(vista(R.id.menu_juego).isEnabled)
-        assertFalse(seVe(R.id.reiniciar))
+        assertTrue(vista(R.id.boton_menu).isEnabled)
+        assertFalse(seVe(R.id.boton_reiniciar))
         assertFalse(seVe(R.id.menu_ganar))
-        assertFalse(seVe(R.id.volver_a_jugar))
-        assertFalse(seVe(R.id.cerrar_menu_ganar))
+        assertFalse(seVe(R.id.boton_volver_a_jugar))
+        assertFalse(seVe(R.id.boton_cerrar_menu_ganar))
     }
 
     private fun assertEnvioInvalido(numero: String, error: String) {
@@ -221,7 +221,7 @@ class JuegoTest {
         assertEquals(error, ShadowToast.getTextOfLatestToast())
         assertEquals("Intentos: 0", texto(R.id.intentos))
         assertEquals("", texto(R.id.numeros))
-        assertEquals(numero, texto(R.id.numInput))
+        assertEquals(numero, texto(R.id.campo_numero))
     }
 
     private fun proponer(numero: String) {
@@ -239,7 +239,7 @@ class JuegoTest {
             }
             val gano = seVe(R.id.menu_ganar)
             if (gano) {
-                tocar(R.id.volver_a_jugar)
+                tocar(R.id.boton_volver_a_jugar)
             }
         } while (gano)
     }
@@ -280,7 +280,7 @@ class JuegoTest {
 
     private fun vista(id: Int): View = pantalla.findViewById(id)
 
-    private fun campo(): EditText = pantalla.findViewById(R.id.numInput)
+    private fun campo(): EditText = pantalla.findViewById(R.id.campo_numero)
 
     private fun seVe(id: Int) = vista(id).isShown
 

@@ -31,11 +31,11 @@ class Juego : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_juego)
 
-        pantalla = findViewById(R.id.juego)
-        campoNumero = findViewById(R.id.numInput)
+        pantalla = findViewById(R.id.pantalla_juego)
+        campoNumero = findViewById(R.id.campo_numero)
         intentos = findViewById(R.id.intentos)
-        botonMenu = findViewById(R.id.menu_juego)
-        botonReiniciar = findViewById(R.id.reiniciar)
+        botonMenu = findViewById(R.id.boton_menu)
+        botonReiniciar = findViewById(R.id.boton_reiniciar)
         tabla = crearTabla()
         menuGanar = MenuGanar(
             pantalla = pantalla,

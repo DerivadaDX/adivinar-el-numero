@@ -43,21 +43,21 @@ class MainActivityTest {
 
     @Test
     fun jugar_Tocar_AbreElJuego() {
-        tocar(R.id.jugar)
+        tocar(R.id.boton_jugar)
 
         assertEquals(Juego::class.java.name, pantallaAbierta().component?.className)
     }
 
     @Test
     fun instrucciones_Tocar_AbreLasInstrucciones() {
-        tocar(R.id.instrucciones)
+        tocar(R.id.boton_instrucciones)
 
         assertEquals(Instrucciones::class.java.name, pantallaAbierta().component?.className)
     }
 
     @Test
     fun salir_Tocar_CierraLaPantallaYVuelveAlInicioDelTelefono() {
-        tocar(R.id.salir)
+        tocar(R.id.boton_salir)
 
         val intent = pantallaAbierta()
         assertTrue(pantalla.isFinishing)
@@ -67,7 +67,7 @@ class MainActivityTest {
 
     @Test
     fun politicaDePrivacidad_Tocar_AbreLaPaginaEnElNavegador() {
-        tocar(R.id.politica_de_privacidad)
+        tocar(R.id.enlace_privacidad)
 
         val intent = pantallaAbierta()
         assertEquals(Intent.ACTION_VIEW, intent.action)
@@ -79,7 +79,7 @@ class MainActivityTest {
     fun politicaDePrivacidad_SinNavegador_MuestraErrorYSigueAbierta() {
         aplicacion.checkActivities(true)
 
-        tocar(R.id.politica_de_privacidad)
+        tocar(R.id.enlace_privacidad)
 
         assertEquals("No se pudo abrir la política de privacidad", ShadowToast.getTextOfLatestToast())
         assertFalse(pantalla.isFinishing)
