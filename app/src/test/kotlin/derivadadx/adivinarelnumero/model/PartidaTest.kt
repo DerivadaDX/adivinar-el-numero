@@ -11,10 +11,10 @@ class PartidaTest {
     @Test
     fun probar_NingunaCifraEnComun_DaPistaVacia() {
         val numeroGanador = Numero.desde("1234")
-        val propuesta = Numero.desde("5678")
+        val numeroPropuesto = Numero.desde("5678")
         val partida = Partida(numeroGanador)
 
-        val pista: Pista = partida.probar(propuesta)
+        val pista: Pista = partida.probar(numeroPropuesto)
 
         val esperada = Pista(aciertos = 0, regulares = 0)
         assertEquals(esperada, pista)
@@ -23,10 +23,10 @@ class PartidaTest {
     @Test
     fun probar_CifrasEnSuLugar_CuentaAciertos() {
         val numeroGanador = Numero.desde("1234")
-        val propuesta = Numero.desde("1278")
+        val numeroPropuesto = Numero.desde("1278")
         val partida = Partida(numeroGanador)
 
-        val pista: Pista = partida.probar(propuesta)
+        val pista: Pista = partida.probar(numeroPropuesto)
 
         val esperada = Pista(aciertos = 2, regulares = 0)
         assertEquals(esperada, pista)
@@ -35,10 +35,10 @@ class PartidaTest {
     @Test
     fun probar_CifrasEnOtraPosicion_CuentaRegulares() {
         val numeroGanador = Numero.desde("1234")
-        val propuesta = Numero.desde("4321")
+        val numeroPropuesto = Numero.desde("4321")
         val partida = Partida(numeroGanador)
 
-        val pista: Pista = partida.probar(propuesta)
+        val pista: Pista = partida.probar(numeroPropuesto)
 
         val esperada = Pista(aciertos = 0, regulares = 4)
         assertEquals(esperada, pista)
@@ -47,10 +47,10 @@ class PartidaTest {
     @Test
     fun probar_CifrasEnSuLugarYEnOtraPosicion_CuentaAmbas() {
         val numeroGanador = Numero.desde("1234")
-        val propuesta = Numero.desde("1325")
+        val numeroPropuesto = Numero.desde("1325")
         val partida = Partida(numeroGanador)
 
-        val pista: Pista = partida.probar(propuesta)
+        val pista: Pista = partida.probar(numeroPropuesto)
 
         val esperada = Pista(aciertos = 1, regulares = 2)
         assertEquals(esperada, pista)
@@ -67,12 +67,12 @@ class PartidaTest {
     @Test
     fun intentos_VariosNumeros_CuentaCadaUno() {
         val numeroGanador = Numero.desde("1234")
-        val primeraPropuesta = Numero.desde("5678")
-        val segundaPropuesta = Numero.desde("4321")
+        val primerNumeroPropuesto = Numero.desde("5678")
+        val segundoNumeroPropuesto = Numero.desde("4321")
         val partida = Partida(numeroGanador)
 
-        partida.probar(primeraPropuesta)
-        partida.probar(segundaPropuesta)
+        partida.probar(primerNumeroPropuesto)
+        partida.probar(segundoNumeroPropuesto)
 
         assertEquals(2, partida.intentos)
     }
@@ -88,10 +88,10 @@ class PartidaTest {
     @Test
     fun gano_MismasCifrasEnOtroOrden_EsFalse() {
         val numeroGanador = Numero.desde("1234")
-        val propuesta = Numero.desde("4321")
+        val numeroPropuesto = Numero.desde("4321")
         val partida = Partida(numeroGanador)
 
-        partida.probar(propuesta)
+        partida.probar(numeroPropuesto)
 
         assertFalse(partida.gano)
     }
@@ -99,10 +99,10 @@ class PartidaTest {
     @Test
     fun gano_NumeroGanador_EsTrue() {
         val numeroGanador = Numero.desde("1234")
-        val propuesta = Numero.desde("1234")
+        val numeroPropuesto = Numero.desde("1234")
         val partida = Partida(numeroGanador)
 
-        partida.probar(propuesta)
+        partida.probar(numeroPropuesto)
 
         assertTrue(partida.gano)
     }
@@ -110,11 +110,11 @@ class PartidaTest {
     @Test
     fun probar_PartidaGanada_LanzaIllegalStateException() {
         val numeroGanador = Numero.desde("1234")
-        val propuesta = Numero.desde("5678")
+        val numeroPropuesto = Numero.desde("5678")
         val partida = Partida(numeroGanador)
         partida.probar(numeroGanador)
 
-        val excepcion = assertThrows(IllegalStateException::class.java) { partida.probar(propuesta) }
+        val excepcion = assertThrows(IllegalStateException::class.java) { partida.probar(numeroPropuesto) }
         val mensaje: String = excepcion.message.orEmpty()
         val explicaLaRegla: Boolean = mensaje.contains("la partida ya está ganada")
 
@@ -124,11 +124,11 @@ class PartidaTest {
     @Test
     fun probar_PartidaGanada_ConservaLosIntentosYLaVictoria() {
         val numeroGanador = Numero.desde("1234")
-        val propuesta = Numero.desde("5678")
+        val numeroPropuesto = Numero.desde("5678")
         val partida = Partida(numeroGanador)
         partida.probar(numeroGanador)
 
-        assertThrows(IllegalStateException::class.java) { partida.probar(propuesta) }
+        assertThrows(IllegalStateException::class.java) { partida.probar(numeroPropuesto) }
 
         assertEquals(1, partida.intentos)
         assertTrue(partida.gano)

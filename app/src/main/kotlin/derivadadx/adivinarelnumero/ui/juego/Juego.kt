@@ -130,18 +130,18 @@ class Juego : AppCompatActivity() {
             return
         }
 
-        val propuesta = Numero.desde(texto)
-        probar(propuesta)
+        val numeroPropuesto = Numero.desde(texto)
+        probar(numeroPropuesto)
     }
 
-    private fun probar(propuesta: Numero) {
-        val pista: Pista = partida.probar(propuesta)
+    private fun probar(numeroPropuesto: Numero) {
+        val pista: Pista = partida.probar(numeroPropuesto)
         campoNumero.setText("")
-        tabla.agregar(propuesta, pista)
+        tabla.agregar(numeroPropuesto, pista)
         actualizarIntentos()
 
         if (partida.gano) {
-            mostrarVictoria(propuesta)
+            mostrarVictoria(numeroPropuesto)
         }
     }
 

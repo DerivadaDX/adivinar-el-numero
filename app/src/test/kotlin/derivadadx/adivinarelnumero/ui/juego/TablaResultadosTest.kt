@@ -29,33 +29,33 @@ class TablaResultadosTest {
     }
 
     @Test
-    fun agregar_UnaPropuesta_MuestraCadaValorEnSuColumna() {
-        val propuesta = Numero.desde("1234")
+    fun agregar_UnNumero_MuestraCadaValorEnSuColumna() {
+        val numeroPropuesto = Numero.desde("1234")
         val pista = Pista(aciertos = 1, regulares = 2)
 
-        tabla.agregar(propuesta, pista)
+        tabla.agregar(numeroPropuesto, pista)
 
         assertColumnas(numeros = "1234\n", aciertos = "1\n", regulares = "2\n")
     }
 
     @Test
-    fun agregar_VariasPropuestas_MuestraLaUltimaArriba() {
-        val primeraPropuesta = Numero.desde("1234")
+    fun agregar_VariosNumeros_MuestraElUltimoArriba() {
+        val primerNumeroPropuesto = Numero.desde("1234")
         val primeraPista = Pista(aciertos = 1, regulares = 2)
-        val segundaPropuesta = Numero.desde("5678")
+        val segundoNumeroPropuesto = Numero.desde("5678")
         val segundaPista = Pista(aciertos = 3, regulares = 0)
 
-        tabla.agregar(primeraPropuesta, primeraPista)
-        tabla.agregar(segundaPropuesta, segundaPista)
+        tabla.agregar(primerNumeroPropuesto, primeraPista)
+        tabla.agregar(segundoNumeroPropuesto, segundaPista)
 
         assertColumnas(numeros = "5678\n1234\n", aciertos = "3\n1\n", regulares = "0\n2\n")
     }
 
     @Test
     fun limpiar_ConResultados_VaciaLasColumnas() {
-        val propuesta = Numero.desde("1234")
+        val numeroPropuesto = Numero.desde("1234")
         val pista = Pista(aciertos = 1, regulares = 2)
-        tabla.agregar(propuesta, pista)
+        tabla.agregar(numeroPropuesto, pista)
 
         tabla.limpiar()
 

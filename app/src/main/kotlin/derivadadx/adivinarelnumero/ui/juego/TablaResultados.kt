@@ -10,11 +10,11 @@ internal class TablaResultados(
     private val regulares: TextView
 ) {
 
-    fun agregar(propuesta: Numero, pista: Pista) {
+    fun agregar(numeroPropuesto: Numero, pista: Pista) {
         val aciertosDePista = pista.aciertos.toString()
         val regularesDePista = pista.regulares.toString()
 
-        agregarAlInicio(numeros, propuesta.cifras)
+        agregarAlInicio(numeros, numeroPropuesto.cifras)
         agregarAlInicio(aciertos, aciertosDePista)
         agregarAlInicio(regulares, regularesDePista)
     }
