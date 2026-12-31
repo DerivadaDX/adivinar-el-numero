@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.1](https://github.com/DerivadaDX/adivinar-el-numero/compare/v1.1.0...v1.1.1) (2026-12-31)
+
+### Bug Fixes
+
+* **app:** se corrigió la pérdida de la partida al recrear la pantalla ([#22](https://github.com/DerivadaDX/adivinar-el-numero/issues/22)) ([f44a110](https://github.com/DerivadaDX/adivinar-el-numero/commit/f44a110fc3b27ca587bb66bae5f04d41f829f0dc))
+
+### Performance Improvements
+
+* **app:** se redujo el tamaño del APK con R8 ([#21](https://github.com/DerivadaDX/adivinar-el-numero/issues/21)) ([df52970](https://github.com/DerivadaDX/adivinar-el-numero/commit/df529709d4185cc1a1209be16a117186fee700f4))
+
+### Code Refactoring
+
+* **app:** migración del código a Kotlin ([#12](https://github.com/DerivadaDX/adivinar-el-numero/issues/12)) ([b79731f](https://github.com/DerivadaDX/adivinar-el-numero/commit/b79731fb45229002c3801ff35fa1833ac29b6b45))
+* **app:** se renombraron los textos e identificadores del XML ([#20](https://github.com/DerivadaDX/adivinar-el-numero/issues/20)) ([93b121d](https://github.com/DerivadaDX/adivinar-el-numero/commit/93b121d08d69dd1827d802843b9ac09b4bb80b70))
+* **app:** se renombró el paquete del código a derivadadx.adivinarelnumero ([#10](https://github.com/DerivadaDX/adivinar-el-numero/issues/10)) ([c5caa02](https://github.com/DerivadaDX/adivinar-el-numero/commit/c5caa02b2ff30589e0c92a0605a79c3b36852214))
+* **app:** se separó la lógica del juego de la interfaz ([#18](https://github.com/DerivadaDX/adivinar-el-numero/issues/18)) ([17455f3](https://github.com/DerivadaDX/adivinar-el-numero/commit/17455f3a5cce64609509acc4ec4b35a6f2dc2aa1))
+* **gradle:** migración de los archivos de Gradle a Kotlin ([#13](https://github.com/DerivadaDX/adivinar-el-numero/issues/13)) ([494ad46](https://github.com/DerivadaDX/adivinar-el-numero/commit/494ad46c883664d8fdfe0f330b03d711bc6a1a9b))
+
 ## [1.1.0](https://github.com/DerivadaDX/adivinar-el-numero/compare/v1.0.0...v1.1.0) (2026-12-24)
 
 ### Features
