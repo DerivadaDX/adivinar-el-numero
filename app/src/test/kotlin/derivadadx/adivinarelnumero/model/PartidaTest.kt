@@ -133,4 +133,47 @@ class PartidaTest {
         assertEquals(1, partida.intentos)
         assertTrue(partida.gano)
     }
+
+    @Test
+    fun jugadas_VariosNumerosProbados_LasDevuelveEnOrden() {
+        val numeroGanador = Numero.desde("1234")
+        val primerNumeroPropuesto = Numero.desde("5678")
+        val segundoNumeroPropuesto = Numero.desde("1243")
+        val partida = Partida(numeroGanador)
+
+        partida.probar(primerNumeroPropuesto)
+        partida.probar(segundoNumeroPropuesto)
+
+        val primeraJugada = Jugada(primerNumeroPropuesto, Pista(aciertos = 0, regulares = 0))
+        val segundaJugada = Jugada(segundoNumeroPropuesto, Pista(aciertos = 2, regulares = 2))
+        assertEquals(listOf(primeraJugada, segundaJugada), partida.jugadas)
+    }
+
+    @Test
+    fun reanudar_VariosNumerosPropuestos_ReconstruyeLasJugadas() {
+        val numeroGanador = Numero.desde("1234")
+        val primerNumeroPropuesto = Numero.desde("5678")
+        val segundoNumeroPropuesto = Numero.desde("1243")
+        val numerosPropuestos = listOf(primerNumeroPropuesto, segundoNumeroPropuesto)
+
+        val partida = Partida.reanudar(numeroGanador, numerosPropuestos)
+
+        val primeraJugada = Jugada(primerNumeroPropuesto, Pista(aciertos = 0, regulares = 0))
+        val segundaJugada = Jugada(segundoNumeroPropuesto, Pista(aciertos = 2, regulares = 2))
+        assertEquals(listOf(primeraJugada, segundaJugada), partida.jugadas)
+        assertEquals(2, partida.intentos)
+        assertFalse(partida.gano)
+    }
+
+    @Test
+    fun reanudar_IncluyeElNumeroGanador_SigueGanada() {
+        val numeroGanador = Numero.desde("1234")
+        val primerNumeroPropuesto = Numero.desde("5678")
+        val numerosPropuestos = listOf(primerNumeroPropuesto, numeroGanador)
+
+        val partida = Partida.reanudar(numeroGanador, numerosPropuestos)
+
+        assertEquals(2, partida.intentos)
+        assertTrue(partida.gano)
+    }
 }

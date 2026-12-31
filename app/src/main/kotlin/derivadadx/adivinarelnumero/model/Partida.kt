@@ -2,8 +2,10 @@ package derivadadx.adivinarelnumero.model
 
 internal class Partida(private val numeroGanador: Numero) {
 
-    var intentos = 0
+    var jugadas: List<Jugada> = emptyList()
         private set
+
+    val intentos get() = jugadas.size
 
     var gano = false
         private set
@@ -11,13 +13,14 @@ internal class Partida(private val numeroGanador: Numero) {
     fun probar(numeroPropuesto: Numero): Pista {
         check(!gano) { "No se puede probar otro número: la partida ya está ganada" }
 
-        intentos++
         gano = numeroPropuesto == numeroGanador
 
         val aciertos: Int = contarAciertos(numeroPropuesto)
         val cifrasEnComun: Int = contarCifrasEnComun(numeroPropuesto)
         val regulares: Int = cifrasEnComun - aciertos
         val pista = Pista(aciertos, regulares)
+        val jugada = Jugada(numeroPropuesto, pista)
+        jugadas += jugada
         return pista
     }
 
@@ -30,5 +33,14 @@ internal class Partida(private val numeroGanador: Numero) {
     private fun contarCifrasEnComun(numeroPropuesto: Numero): Int {
         val cifrasEnComun: Int = numeroPropuesto.cifras.count { it in numeroGanador.cifras }
         return cifrasEnComun
+    }
+
+    companion object {
+
+        fun reanudar(numeroGanador: Numero, numerosPropuestos: List<Numero>): Partida {
+            val partida = Partida(numeroGanador)
+            numerosPropuestos.forEach { partida.probar(it) }
+            return partida
+        }
     }
 }
