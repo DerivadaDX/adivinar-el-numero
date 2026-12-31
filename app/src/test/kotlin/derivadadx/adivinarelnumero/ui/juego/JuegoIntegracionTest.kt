@@ -9,7 +9,9 @@ import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import derivadadx.adivinarelnumero.R
+import derivadadx.adivinarelnumero.data.PartidaGuardada
 import derivadadx.adivinarelnumero.model.Numero
+import derivadadx.adivinarelnumero.model.Partida
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -26,10 +28,13 @@ class JuegoIntegracionTest {
 
     private lateinit var escenario: ActivityScenario<Juego>
     private lateinit var pantalla: Juego
+    private lateinit var contexto: Context
+    private lateinit var partidaGuardada: PartidaGuardada
 
     @Before
     fun abrirPantalla() {
-        val contexto: Context = ApplicationProvider.getApplicationContext()
+        contexto = ApplicationProvider.getApplicationContext()
+        partidaGuardada = PartidaGuardada(contexto)
         val numeroGanador = Numero.desde(NUMERO_GANADOR)
         val intent: Intent = Juego.crearIntent(contexto, numeroGanador)
 
@@ -277,6 +282,102 @@ class JuegoIntegracionTest {
         recrearPantalla()
 
         assertEquals("12", texto(R.id.campo_numero))
+    }
+
+    @Test
+    fun enviarNumero_Valido_GuardaLaPartida() {
+        proponer("1234")
+        proponer("5678")
+
+        val partida: Partida? = partidaGuardada.leer()
+        val cifrasPropuestas: List<String>? = partida?.jugadas?.map { it.numeroPropuesto.cifras }
+        assertEquals(NUMERO_GANADOR, partida?.numeroGanador?.cifras)
+        assertEquals(listOf("1234", "5678"), cifrasPropuestas)
+    }
+
+    @Test
+    fun ganar_ConPartidaGuardada_LaBorra() {
+        proponer("1234")
+
+        ganar()
+
+        val partida: Partida? = partidaGuardada.leer()
+        assertNull(partida)
+    }
+
+    @Test
+    fun reiniciar_ConPartidaGuardada_LaBorra() {
+        proponer("1234")
+
+        tocar(R.id.boton_menu)
+        tocar(R.id.boton_reiniciar)
+
+        val partida: Partida? = partidaGuardada.leer()
+        assertNull(partida)
+    }
+
+    @Test
+    fun abrir_ParaContinuar_MuestraLaPartidaGuardada() {
+        proponer("1234")
+        proponer("5678")
+        val intent: Intent = Juego.crearIntentParaContinuar(contexto)
+
+        ActivityScenario.launch<Juego>(intent).use { escenario ->
+            escenario.onActivity { pantalla = it }
+
+            assertEquals("Intentos: 2", texto(R.id.intentos))
+            assertEquals("5678\n1234\n", texto(R.id.numeros))
+            assertEquals("0\n1\n", texto(R.id.aciertos))
+            assertEquals("1\n2\n", texto(R.id.regulares))
+            ganar()
+            assertTrue(seVe(R.id.menu_ganar))
+        }
+    }
+
+    @Test
+    fun abrir_ParaContinuarSinPartidaGuardada_EmpiezaOtraPartida() {
+        val intent: Intent = Juego.crearIntentParaContinuar(contexto)
+
+        ActivityScenario.launch<Juego>(intent).use { escenario ->
+            escenario.onActivity { pantalla = it }
+
+            assertPartidaNueva()
+        }
+    }
+
+    @Test
+    fun abrir_PartidaNuevaConOtraGuardada_LaConservaHastaElPrimerIntento() {
+        proponer("5678")
+        val numeroGanador = Numero.desde("9876")
+        val intent: Intent = Juego.crearIntent(contexto, numeroGanador)
+
+        ActivityScenario.launch<Juego>(intent).use { escenario ->
+            escenario.onActivity { pantalla = it }
+
+            assertPartidaNueva()
+            val partidaAnterior: Partida? = partidaGuardada.leer()
+            assertEquals(NUMERO_GANADOR, partidaAnterior?.numeroGanador?.cifras)
+            proponer("1234")
+            val partidaNueva: Partida? = partidaGuardada.leer()
+            assertEquals("9876", partidaNueva?.numeroGanador?.cifras)
+        }
+    }
+
+    @Test
+    fun recrearPantalla_PartidaContinuadaYReiniciada_SigueLaNueva() {
+        proponer("1234")
+        val intent: Intent = Juego.crearIntentParaContinuar(contexto)
+
+        ActivityScenario.launch<Juego>(intent).use { escenario ->
+            escenario.onActivity { pantalla = it }
+            tocar(R.id.boton_menu)
+            tocar(R.id.boton_reiniciar)
+
+            escenario.recreate()
+
+            escenario.onActivity { pantalla = it }
+            assertPartidaNueva()
+        }
     }
 
     private fun assertPartidaNueva() {

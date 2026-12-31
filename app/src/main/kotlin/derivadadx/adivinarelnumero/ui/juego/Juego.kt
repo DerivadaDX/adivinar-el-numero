@@ -1,5 +1,7 @@
 package derivadadx.adivinarelnumero.ui.juego
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.text.InputFilter
 import android.view.View
@@ -13,6 +15,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import derivadadx.adivinarelnumero.BuildConfig
 import derivadadx.adivinarelnumero.R
+import derivadadx.adivinarelnumero.data.PartidaGuardada
 import derivadadx.adivinarelnumero.model.DigitosAleatorios
 import derivadadx.adivinarelnumero.model.Numero
 import derivadadx.adivinarelnumero.model.Partida
@@ -30,6 +33,7 @@ class Juego : AppCompatActivity() {
     private lateinit var tabla: TablaResultados
     private lateinit var menuGanar: MenuGanar
     private lateinit var teclado: InputMethodManager
+    private lateinit var partidaGuardada: PartidaGuardada
     private lateinit var partida: Partida
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,6 +52,7 @@ class Juego : AppCompatActivity() {
             alVolverAJugar = { reiniciar() }
         )
         teclado = getSystemService(InputMethodManager::class.java)
+        partidaGuardada = PartidaGuardada(this)
         partida = crearOReanudarPartida(savedInstanceState)
 
         BordesDePantalla.ajustar(this, pantalla)
@@ -83,10 +88,10 @@ class Juego : AppCompatActivity() {
 
     private fun crearOReanudarPartida(estado: Bundle?): Partida {
         val cifrasGanadoras: String? = estado?.getString(NUMERO_GANADOR)
-        val noHayPartidaGuardada = cifrasGanadoras == null
-        if (noHayPartidaGuardada) {
-            val partidaNueva: Partida = crearPartida()
-            return partidaNueva
+        val seAbrePorPrimeraVez = cifrasGanadoras == null
+        if (seAbrePorPrimeraVez) {
+            val partidaInicial: Partida = determinarPartidaInicial()
+            return partidaInicial
         }
 
         val cifrasPropuestas: List<String> = estado.getStringArrayList(NUMEROS_PROPUESTOS).orEmpty()
@@ -94,6 +99,20 @@ class Juego : AppCompatActivity() {
         val numerosPropuestos: List<Numero> = cifrasPropuestas.map { Numero.desde(it) }
         val partidaReanudada = Partida.reanudar(numeroGanador, numerosPropuestos)
         return partidaReanudada
+    }
+
+    private fun determinarPartidaInicial(): Partida {
+        val esParaContinuar: Boolean = intent.getBooleanExtra(CONTINUAR, false)
+        if (esParaContinuar) {
+            val partidaAnterior: Partida? = partidaGuardada.leer()
+            val hayPartidaAnterior = partidaAnterior != null
+            if (hayPartidaAnterior) {
+                return partidaAnterior
+            }
+        }
+
+        val partidaNueva: Partida = crearPartida()
+        return partidaNueva
     }
 
     private fun crearPartida(): Partida {
@@ -180,6 +199,7 @@ class Juego : AppCompatActivity() {
 
     private fun probar(numeroPropuesto: Numero) {
         val pista: Pista = partida.probar(numeroPropuesto)
+        actualizarPartidaGuardada()
         campoNumero.setText("")
         tabla.agregar(numeroPropuesto, pista)
         actualizarIntentos()
@@ -188,6 +208,15 @@ class Juego : AppCompatActivity() {
             terminarPartida()
             abrirMenuGanar()
         }
+    }
+
+    private fun actualizarPartidaGuardada() {
+        if (partida.gano) {
+            partidaGuardada.borrar()
+            return
+        }
+
+        partidaGuardada.guardar(partida)
     }
 
     private fun terminarPartida() {
@@ -203,6 +232,7 @@ class Juego : AppCompatActivity() {
     }
 
     private fun reiniciar() {
+        partidaGuardada.borrar()
         partida = crearPartida()
         tabla.limpiar()
         actualizarIntentos()
@@ -259,8 +289,15 @@ class Juego : AppCompatActivity() {
     }
 
     internal companion object {
+        private const val CONTINUAR = "continuar"
         const val NUMERO_GANADOR = "numero_ganador"
         private const val NUMEROS_PROPUESTOS = "numeros_propuestos"
         private const val MENU_GANAR_ABIERTO = "menu_ganar_abierto"
+
+        fun crearIntentParaContinuar(contexto: Context): Intent {
+            val intent = Intent(contexto, Juego::class.java)
+            intent.putExtra(CONTINUAR, true)
+            return intent
+        }
     }
 }
