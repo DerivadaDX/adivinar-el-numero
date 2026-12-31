@@ -11,7 +11,7 @@
     <string name="error_politica_de_privacidad">No se pudo abrir la política de privacidad</string>
 
     <!-- Pantalla del juego -->
-    <string name="intentos">Intentos: 0</string>
+    <string name="intentos">Intentos: %1$d</string>
     <string name="indicacion_numero">Ingrese su número</string>
     <string name="columna_numeros">Números</string>
     <string name="columna_aciertos">Aciertos</string>

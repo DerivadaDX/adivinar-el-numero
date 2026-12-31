@@ -46,6 +46,7 @@ class Juego : AppCompatActivity() {
         partida = crearPartida()
 
         BordesDePantalla.ajustar(this, pantalla)
+        actualizarIntentos()
         prepararCampoNumero()
         botonMenu.setOnClickListener { alternarBotonReiniciar() }
         botonReiniciar.setOnClickListener { reiniciar() }
@@ -185,7 +186,7 @@ class Juego : AppCompatActivity() {
     }
 
     private fun crearTextoIntentos(): String {
-        val texto = "Intentos: ${partida.intentos}"
+        val texto: String = getString(R.string.intentos, partida.intentos)
         return texto
     }
 }
