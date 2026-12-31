@@ -2,7 +2,6 @@
 <layer-list
     xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Sombra -->
     <item
         android:top="@dimen/sombra"
         android:left="@dimen/sombra">
@@ -15,7 +14,6 @@
         </shape>
     </item>
 
-    <!-- Relleno -->
     <item
         android:bottom="@dimen/sombra"
         android:right="@dimen/sombra">

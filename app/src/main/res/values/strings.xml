@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Adivinar el número</string>
 
-    <!-- Menú inicial -->
+    <!-- Pantalla inicial -->
     <string name="titulo">ADIVINAR EL\n NÚMERO</string>
     <string name="jugar">Jugar</string>
     <string name="instrucciones">Instrucciones</string>
@@ -10,7 +10,7 @@
     <string name="url_politica_de_privacidad" translatable="false">https://derivadadx.com/adivinar-el-numero/privacy/</string>
     <string name="error_politica_de_privacidad">No se pudo abrir la política de privacidad</string>
 
-    <!-- Juego -->
+    <!-- Pantalla del juego -->
     <string name="intentos">Intentos: 0</string>
     <string name="numInput">Ingrese su número</string>
     <string name="verificar">Verificar</string>
@@ -23,11 +23,11 @@
     <string name="reiniciar">Reiniciar</string>
     <string name="ganar">¡Bien hecho!</string>
 
-    <!-- Menú ganar -->
+    <!-- Menú que aparece al ganar -->
     <string name="x">X</string>
     <string name="volver_a_jugar">Volver a jugar</string>
 
-    <!-- Instrucciones -->
+    <!-- Pantalla de instrucciones -->
     <string name="objetivo">El juego consiste en tratar de adivinar un número que se va a generar,
         para ello se deben proponer posibles números, los cuales se responderán con \"aciertos\" y \"regulares\".\n
 \n Un \"regular\", indica que del número propuesto, un dígito se encuentra en el número a adivinar,
