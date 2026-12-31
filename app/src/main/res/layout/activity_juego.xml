@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="@dimen/padding_8"
-    tools:context="derivadadx.adivinarelnumero.Juego"
+    tools:context="derivadadx.adivinarelnumero.juego.Juego"
     android:background="@drawable/img_fondo">
 
     <TextView
@@ -34,7 +34,8 @@
         android:textColor="@color/negro"
         android:textSize="@dimen/normal_text_size_hdpi"
         android:textAllCaps="true"
-        android:background="@drawable/boton_negro_normal"/>
+        android:background="@drawable/boton_negro"
+        android:stateListAnimator="@animator/texto_boton"/>
 
     <EditText
         android:id="@+id/numInput"
@@ -113,7 +114,8 @@
         android:gravity="center"
         android:textAllCaps="true"
         android:textColor="@color/negro"
-        android:background="@drawable/boton_rojo_normal"
+        android:background="@drawable/boton_rojo"
+        android:stateListAnimator="@animator/texto_boton"
         android:visibility="gone"/>
 
     <RelativeLayout
@@ -157,7 +159,8 @@
         android:gravity="center"
         android:textAllCaps="true"
         android:textColor="@color/negro"
-        android:background="@drawable/boton_verde_normal"
+        android:background="@drawable/boton_verde"
+        android:stateListAnimator="@animator/texto_boton"
         android:visibility="gone"/>
 
     <Button
@@ -167,6 +170,7 @@
         android:layout_alignStart="@id/menu_ganar"
         android:layout_alignLeft="@id/menu_ganar"
         android:text="@string/x"
-        android:background="@drawable/boton_rojo_normal"
+        android:background="@drawable/boton_rojo"
+        android:stateListAnimator="@animator/texto_boton"
         android:visibility="gone"/>
 </RelativeLayout>

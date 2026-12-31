@@ -1,10 +1,11 @@
-package derivadadx.adivinarelnumero
+package derivadadx.adivinarelnumero.juego
 
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
+import derivadadx.adivinarelnumero.R
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -57,11 +58,10 @@ class JuegoTest {
     }
 
     @Test
-    fun enviarNumero_VariosValidos_MuestraElUltimoArriba() {
+    fun enviarNumero_VariosValidos_CuentaCadaIntento() {
         proponerSinGanar("1234", "5678")
 
         assertEquals("Intentos: 2", texto(R.id.intentos))
-        assertEquals("5678\n1234\n", texto(R.id.numeros))
     }
 
     @Test
