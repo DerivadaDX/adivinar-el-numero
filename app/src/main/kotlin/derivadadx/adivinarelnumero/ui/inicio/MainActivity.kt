@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero.inicio
+package derivadadx.adivinarelnumero.ui.inicio
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -8,11 +8,11 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
-import derivadadx.adivinarelnumero.BordesDePantalla
-import derivadadx.adivinarelnumero.Mensajes
 import derivadadx.adivinarelnumero.R
-import derivadadx.adivinarelnumero.instrucciones.Instrucciones
-import derivadadx.adivinarelnumero.juego.Juego
+import derivadadx.adivinarelnumero.ui.BordesDePantalla
+import derivadadx.adivinarelnumero.ui.Mensajes
+import derivadadx.adivinarelnumero.ui.instrucciones.Instrucciones
+import derivadadx.adivinarelnumero.ui.juego.Juego
 
 class MainActivity : AppCompatActivity() {
 

@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.ui.juego
 
 import android.os.Bundle
 import android.text.InputFilter
@@ -11,9 +11,13 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
-import derivadadx.adivinarelnumero.BordesDePantalla
-import derivadadx.adivinarelnumero.Mensajes
 import derivadadx.adivinarelnumero.R
+import derivadadx.adivinarelnumero.model.DigitosAleatorios
+import derivadadx.adivinarelnumero.model.Numero
+import derivadadx.adivinarelnumero.model.Partida
+import derivadadx.adivinarelnumero.model.Pista
+import derivadadx.adivinarelnumero.ui.BordesDePantalla
+import derivadadx.adivinarelnumero.ui.Mensajes
 
 class Juego : AppCompatActivity() {
 

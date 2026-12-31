@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.ui.juego
 
 import android.animation.ObjectAnimator
 import android.view.View
@@ -7,6 +7,7 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.core.view.updateLayoutParams
 import derivadadx.adivinarelnumero.R
+import derivadadx.adivinarelnumero.model.Numero
 
 internal class MenuGanar(
     private val pantalla: View,

@@ -1,6 +1,8 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.ui.juego
 
 import android.widget.TextView
+import derivadadx.adivinarelnumero.model.Numero
+import derivadadx.adivinarelnumero.model.Pista
 
 internal class TablaResultados(
     private val numeros: TextView,

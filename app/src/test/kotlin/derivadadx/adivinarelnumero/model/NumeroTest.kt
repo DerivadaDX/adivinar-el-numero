@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

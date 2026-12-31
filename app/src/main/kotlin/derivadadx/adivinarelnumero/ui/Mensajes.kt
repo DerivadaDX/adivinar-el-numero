@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero
+package derivadadx.adivinarelnumero.ui
 
 import android.content.Context
 import android.view.Gravity

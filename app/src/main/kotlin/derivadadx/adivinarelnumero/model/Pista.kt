@@ -1,3 +1,3 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.model
 
 internal data class Pista(val aciertos: Int, val regulares: Int)

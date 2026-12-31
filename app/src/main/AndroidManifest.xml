@@ -19,7 +19,7 @@
         tools:ignore="DiscouragedApi,LockedOrientationActivity"
         tools:targetApi="26">
         <activity
-            android:name=".inicio.MainActivity"
+            android:name=".ui.inicio.MainActivity"
             android:screenOrientation="portrait"/>
 
         <!-- Conserva el nombre anterior de la pantalla inicial: si cambia, el ícono puede desaparecer de la pantalla de
@@ -27,7 +27,7 @@
         <activity-alias
             android:name="derivadadx.juegodelnumero.MainActivity"
             android:exported="true"
-            android:targetActivity=".inicio.MainActivity">
+            android:targetActivity=".ui.inicio.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -35,12 +35,12 @@
         </activity-alias>
 
         <activity
-            android:name=".juego.Juego"
+            android:name=".ui.juego.Juego"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize"/>
 
         <activity
-            android:name=".instrucciones.Instrucciones"
+            android:name=".ui.instrucciones.Instrucciones"
             android:screenOrientation="portrait"/>
     </application>
 </manifest>

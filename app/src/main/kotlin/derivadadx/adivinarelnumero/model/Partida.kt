@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.model
 
 internal class Partida(private val secreto: Numero) {
 

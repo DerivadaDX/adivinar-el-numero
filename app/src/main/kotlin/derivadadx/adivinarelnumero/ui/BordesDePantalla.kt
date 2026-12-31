@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero
+package derivadadx.adivinarelnumero.ui
 
 import android.graphics.Color
 import android.view.View

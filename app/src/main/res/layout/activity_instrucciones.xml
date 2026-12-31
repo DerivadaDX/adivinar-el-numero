@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="@dimen/padding_8"
-    tools:context="derivadadx.adivinarelnumero.instrucciones.Instrucciones">
+    tools:context="derivadadx.adivinarelnumero.ui.instrucciones.Instrucciones">
 
     <!-- Se ignora UselessParent porque el contenedor evita que las barras del sistema tapen el recuadro. -->
     <ScrollView

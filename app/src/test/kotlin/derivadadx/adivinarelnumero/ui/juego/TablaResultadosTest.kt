@@ -1,8 +1,10 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.ui.juego
 
 import android.content.Context
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
+import derivadadx.adivinarelnumero.model.Numero
+import derivadadx.adivinarelnumero.model.Pista
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
