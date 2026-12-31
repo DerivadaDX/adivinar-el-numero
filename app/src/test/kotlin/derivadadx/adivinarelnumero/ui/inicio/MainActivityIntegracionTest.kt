@@ -22,7 +22,7 @@ import org.robolectric.shadows.ShadowApplication
 import org.robolectric.shadows.ShadowToast
 
 @RunWith(RobolectricTestRunner::class)
-class MainActivityTest {
+class MainActivityIntegracionTest {
 
     private lateinit var escenario: ActivityScenario<MainActivity>
     private lateinit var pantalla: MainActivity

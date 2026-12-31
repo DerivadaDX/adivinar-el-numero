@@ -12,7 +12,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class TablaResultadosTest {
+class TablaResultadosIntegracionTest {
 
     private lateinit var numeros: TextView
     private lateinit var aciertos: TextView
