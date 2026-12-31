@@ -1,12 +1,14 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.ui.juego
 
 import android.animation.ObjectAnimator
 import android.view.View
 import android.widget.Button
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import derivadadx.adivinarelnumero.R
+import derivadadx.adivinarelnumero.model.Numero
 
 internal class MenuGanar(
     private val pantalla: View,
@@ -19,6 +21,8 @@ internal class MenuGanar(
     private val intentos: TextView = pantalla.findViewById(R.id.intentos_final)
     private val cerrar: Button = pantalla.findViewById(R.id.boton_cerrar_menu_ganar)
     private val volverAJugar: Button = pantalla.findViewById(R.id.boton_volver_a_jugar)
+
+    val estaAbierto get() = menu.isVisible
 
     private val anchoMenu get() = 3 * pantalla.width / 4
     private val altoMenu get() = anchoMenu / 2

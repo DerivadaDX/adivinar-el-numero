@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.ui.juego
 
 import android.os.Bundle
 import android.text.InputFilter
@@ -11,9 +11,14 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
-import derivadadx.adivinarelnumero.BordesDePantalla
-import derivadadx.adivinarelnumero.Mensajes
+import derivadadx.adivinarelnumero.BuildConfig
 import derivadadx.adivinarelnumero.R
+import derivadadx.adivinarelnumero.model.DigitosAleatorios
+import derivadadx.adivinarelnumero.model.Numero
+import derivadadx.adivinarelnumero.model.Partida
+import derivadadx.adivinarelnumero.model.Pista
+import derivadadx.adivinarelnumero.ui.BordesDePantalla
+import derivadadx.adivinarelnumero.ui.Mensajes
 
 class Juego : AppCompatActivity() {
 
@@ -43,13 +48,24 @@ class Juego : AppCompatActivity() {
             alVolverAJugar = { reiniciar() }
         )
         teclado = getSystemService(InputMethodManager::class.java)
-        partida = crearPartida()
+        partida = crearOReanudarPartida(savedInstanceState)
 
         BordesDePantalla.ajustar(this, pantalla)
-        actualizarIntentos()
         prepararCampoNumero()
         botonMenu.setOnClickListener { alternarBotonReiniciar() }
         botonReiniciar.setOnClickListener { reiniciar() }
+        mostrarPartida()
+        restaurarMenuGanar(savedInstanceState)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+
+        val cifrasPropuestas: List<String> = partida.jugadas.map { it.numeroPropuesto.cifras }
+        val cifrasPropuestasGuardables = ArrayList(cifrasPropuestas)
+        outState.putString(NUMERO_GANADOR, partida.numeroGanador.cifras)
+        outState.putStringArrayList(NUMEROS_PROPUESTOS, cifrasPropuestasGuardables)
+        outState.putBoolean(MENU_GANAR_ABIERTO, menuGanar.estaAbierto)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -65,10 +81,56 @@ class Juego : AppCompatActivity() {
         return tabla
     }
 
+    private fun crearOReanudarPartida(estado: Bundle?): Partida {
+        val cifrasGanadoras: String? = estado?.getString(NUMERO_GANADOR)
+        val noHayPartidaGuardada = cifrasGanadoras == null
+        if (noHayPartidaGuardada) {
+            val partidaNueva: Partida = crearPartida()
+            return partidaNueva
+        }
+
+        val cifrasPropuestas: List<String> = estado.getStringArrayList(NUMEROS_PROPUESTOS).orEmpty()
+        val numeroGanador = Numero.desde(cifrasGanadoras)
+        val numerosPropuestos: List<Numero> = cifrasPropuestas.map { Numero.desde(it) }
+        val partidaReanudada = Partida.reanudar(numeroGanador, numerosPropuestos)
+        return partidaReanudada
+    }
+
     private fun crearPartida(): Partida {
-        val secreto = Numero.generar(DigitosAleatorios)
-        val partida = Partida(secreto)
+        val numeroGanador: Numero = determinarNumeroGanador()
+        val partida = Partida(numeroGanador)
         return partida
+    }
+
+    private fun determinarNumeroGanador(): Numero {
+        if (BuildConfig.DEBUG) {
+            val cifras: String? = intent.getStringExtra(NUMERO_GANADOR)
+            val seRecibioUnNumero = cifras != null
+            if (seRecibioUnNumero) {
+                val numeroGanadorRecibido = Numero.desde(cifras)
+                return numeroGanadorRecibido
+            }
+        }
+
+        val numeroGanador = Numero.generar(DigitosAleatorios)
+        return numeroGanador
+    }
+
+    private fun mostrarPartida() {
+        partida.jugadas.forEach { tabla.agregar(it.numeroPropuesto, it.pista) }
+        actualizarIntentos()
+
+        if (partida.gano) {
+            terminarPartida()
+        }
+    }
+
+    private fun restaurarMenuGanar(estado: Bundle?) {
+        val estabaAbierto: Boolean = estado?.getBoolean(MENU_GANAR_ABIERTO) ?: false
+        if (estabaAbierto) {
+            // Se espera a que la pantalla tenga medidas porque el menú calcula las suyas a partir de ellas.
+            pantalla.post { abrirMenuGanar() }
+        }
     }
 
     private fun prepararCampoNumero() {
@@ -112,28 +174,32 @@ class Juego : AppCompatActivity() {
             return
         }
 
-        val propuesta = Numero.desde(texto)
-        probar(propuesta)
+        val numeroPropuesto = Numero.desde(texto)
+        probar(numeroPropuesto)
     }
 
-    private fun probar(propuesta: Numero) {
-        val pista: Pista = partida.probar(propuesta)
+    private fun probar(numeroPropuesto: Numero) {
+        val pista: Pista = partida.probar(numeroPropuesto)
         campoNumero.setText("")
-        tabla.agregar(propuesta, pista)
+        tabla.agregar(numeroPropuesto, pista)
         actualizarIntentos()
 
         if (partida.gano) {
-            mostrarVictoria(propuesta)
+            terminarPartida()
+            abrirMenuGanar()
         }
     }
 
-    private fun mostrarVictoria(numeroGanador: Numero) {
+    private fun terminarPartida() {
         impedirIngreso()
         campoNumero.setHint(R.string.mensaje_victoria)
+    }
+
+    private fun abrirMenuGanar() {
         botonMenu.isEnabled = false
 
         val textoIntentos = crearTextoIntentos()
-        menuGanar.mostrar(numeroGanador, textoIntentos)
+        menuGanar.mostrar(partida.numeroGanador, textoIntentos)
     }
 
     private fun reiniciar() {
@@ -171,12 +237,14 @@ class Juego : AppCompatActivity() {
 
     private fun permitirIngreso() {
         campoNumero.isEnabled = true
+        campoNumero.isFocusableInTouchMode = true
         campoNumero.requestFocus()
         teclado.showSoftInput(campoNumero, InputMethodManager.SHOW_IMPLICIT)
     }
 
     private fun impedirIngreso() {
         campoNumero.isEnabled = false
+        campoNumero.isFocusable = false
         teclado.hideSoftInputFromWindow(campoNumero.windowToken, 0)
     }
 
@@ -188,5 +256,11 @@ class Juego : AppCompatActivity() {
     private fun crearTextoIntentos(): String {
         val texto: String = getString(R.string.intentos, partida.intentos)
         return texto
+    }
+
+    internal companion object {
+        const val NUMERO_GANADOR = "numero_ganador"
+        private const val NUMEROS_PROPUESTOS = "numeros_propuestos"
+        private const val MENU_GANAR_ABIERTO = "menu_ganar_abierto"
     }
 }

@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.ui.juego
 
 import android.content.Context
 import android.view.ContextThemeWrapper
@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import derivadadx.adivinarelnumero.R
+import derivadadx.adivinarelnumero.model.Numero
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test

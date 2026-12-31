@@ -1,4 +1,4 @@
-package derivadadx.adivinarelnumero.juego
+package derivadadx.adivinarelnumero.model
 
 @JvmInline
 internal value class Numero private constructor(val cifras: String) {
