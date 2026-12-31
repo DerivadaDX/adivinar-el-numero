@@ -11,23 +11,23 @@
     <string name="error_politica_de_privacidad">No se pudo abrir la política de privacidad</string>
 
     <!-- Pantalla del juego -->
-    <string name="intentos">Intentos: 0</string>
-    <string name="numInput">Ingrese su número</string>
-    <string name="columna_numero">Números</string>
+    <string name="intentos">Intentos: %1$d</string>
+    <string name="indicacion_numero">Ingrese su número</string>
+    <string name="columna_numeros">Números</string>
     <string name="columna_aciertos">Aciertos</string>
-    <string name="columna_regular">Regulares</string>
-    <string name="numero_invalido">El número ingresado no es un número válido</string>
-    <string name="ingresar_numero">Debe ingresar un número</string>
-    <string name="btn_reinicar">&#8230;</string>
+    <string name="columna_regulares">Regulares</string>
+    <string name="error_numero_invalido">El número ingresado no es un número válido</string>
+    <string name="error_numero_vacio">Debe ingresar un número</string>
+    <string name="abrir_menu">&#8230;</string>
     <string name="reiniciar">Reiniciar</string>
-    <string name="ganar">¡Bien hecho!</string>
+    <string name="mensaje_victoria">¡Bien hecho!</string>
 
     <!-- Menú que aparece al ganar -->
-    <string name="x">X</string>
+    <string name="cerrar">X</string>
     <string name="volver_a_jugar">Volver a jugar</string>
 
     <!-- Pantalla de instrucciones -->
-    <string name="objetivo">El juego consiste en tratar de adivinar un número que se va a generar,
+    <string name="texto_instrucciones">El juego consiste en tratar de adivinar un número que se va a generar,
         para ello se deben proponer posibles números, los cuales se responderán con \"aciertos\" y \"regulares\".\n
 \n Un \"regular\", indica que del número propuesto, un dígito se encuentra en el número a adivinar,
         pero no se encuentra en la misma posición.\nPor ejemplo, si el número a adivinar es el \"1234\"

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/juego"
+    android:id="@+id/pantalla_juego"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="@dimen/padding_8"
@@ -14,7 +14,7 @@
         android:layout_alignParentStart="true"
         android:orientation="horizontal"
         android:gravity="start"
-        android:text="@string/intentos"
+        tools:text="Intentos: 0"
         android:textColor="@color/negro"
         android:textSize="@dimen/normal_text_size_hdpi"
         android:textAllCaps="true"
@@ -22,12 +22,12 @@
         android:background="@drawable/borde_negro_chico"/>
 
     <Button
-        android:id="@+id/menu_juego"
+        android:id="@+id/boton_menu"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignBottom="@id/intentos"
         android:layout_alignParentEnd="true"
-        android:text="@string/btn_reinicar"
+        android:text="@string/abrir_menu"
         android:textColor="@color/negro"
         android:textSize="@dimen/normal_text_size_hdpi"
         android:textAllCaps="true"
@@ -36,7 +36,7 @@
         tools:ignore="RelativeOverlap"/>
 
     <EditText
-        android:id="@+id/numInput"
+        android:id="@+id/campo_numero"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/intentos"
@@ -44,7 +44,7 @@
         android:layout_marginTop="@dimen/margin_8"
         android:ems="10"
         android:inputType="number"
-        android:hint="@string/numInput"
+        android:hint="@string/indicacion_numero"
         android:importantForAutofill="no"
         android:textColorHint="@color/negro"
         android:gravity="center"
@@ -58,14 +58,14 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layout_centerHorizontal="true"
-        android:layout_below="@id/numInput"
+        android:layout_below="@id/campo_numero"
         android:layout_marginTop="@dimen/margin_8"
         android:padding="@dimen/padding_16"
         android:background="@drawable/borde_verde">
 
         <TextView
             style="@style/Resultados"
-            android:text="@string/columna_numero"/>
+            android:text="@string/columna_numeros"/>
 
         <TextView
             style="@style/Resultados"
@@ -73,7 +73,7 @@
 
         <TextView
             style="@style/Resultados"
-            android:text="@string/columna_regular"/>
+            android:text="@string/columna_regulares"/>
     </LinearLayout>
 
     <ScrollView
@@ -105,7 +105,7 @@
     </ScrollView>
 
     <Button
-        android:id="@+id/reiniciar"
+        android:id="@+id/boton_reiniciar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
@@ -150,7 +150,7 @@
     </RelativeLayout>
 
     <Button
-        android:id="@+id/volver_a_jugar"
+        android:id="@+id/boton_volver_a_jugar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
@@ -163,11 +163,11 @@
         android:visibility="gone"/>
 
     <Button
-        android:id="@+id/cerrar_menu_ganar"
+        android:id="@+id/boton_cerrar_menu_ganar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignStart="@id/menu_ganar"
-        android:text="@string/x"
+        android:text="@string/cerrar"
         android:background="@drawable/boton_rojo"
         android:stateListAnimator="@animator/texto_boton"
         android:visibility="gone"/>

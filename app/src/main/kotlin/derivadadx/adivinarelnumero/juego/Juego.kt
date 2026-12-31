@@ -31,11 +31,11 @@ class Juego : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_juego)
 
-        pantalla = findViewById(R.id.juego)
-        campoNumero = findViewById(R.id.numInput)
+        pantalla = findViewById(R.id.pantalla_juego)
+        campoNumero = findViewById(R.id.campo_numero)
         intentos = findViewById(R.id.intentos)
-        botonMenu = findViewById(R.id.menu_juego)
-        botonReiniciar = findViewById(R.id.reiniciar)
+        botonMenu = findViewById(R.id.boton_menu)
+        botonReiniciar = findViewById(R.id.boton_reiniciar)
         tabla = crearTabla()
         menuGanar = MenuGanar(
             pantalla = pantalla,
@@ -46,6 +46,7 @@ class Juego : AppCompatActivity() {
         partida = crearPartida()
 
         BordesDePantalla.ajustar(this, pantalla)
+        actualizarIntentos()
         prepararCampoNumero()
         botonMenu.setOnClickListener { alternarBotonReiniciar() }
         botonReiniciar.setOnClickListener { reiniciar() }
@@ -101,13 +102,13 @@ class Juego : AppCompatActivity() {
 
         val estaVacio = texto.isEmpty()
         if (estaVacio) {
-            Mensajes.mostrarError(applicationContext, R.string.ingresar_numero)
+            Mensajes.mostrarError(applicationContext, R.string.error_numero_vacio)
             return
         }
 
         val noEsValido = !Numero.esValido(texto)
         if (noEsValido) {
-            Mensajes.mostrarError(applicationContext, R.string.numero_invalido)
+            Mensajes.mostrarError(applicationContext, R.string.error_numero_invalido)
             return
         }
 
@@ -128,7 +129,7 @@ class Juego : AppCompatActivity() {
 
     private fun mostrarVictoria(numeroGanador: Numero) {
         impedirIngreso()
-        campoNumero.setHint(R.string.ganar)
+        campoNumero.setHint(R.string.mensaje_victoria)
         botonMenu.isEnabled = false
 
         val textoIntentos = crearTextoIntentos()
@@ -143,7 +144,7 @@ class Juego : AppCompatActivity() {
         botonReiniciar.isVisible = false
         botonMenu.isEnabled = true
         campoNumero.setText("")
-        campoNumero.setHint(R.string.numInput)
+        campoNumero.setHint(R.string.indicacion_numero)
         permitirIngreso()
     }
 
@@ -185,7 +186,7 @@ class Juego : AppCompatActivity() {
     }
 
     private fun crearTextoIntentos(): String {
-        val texto = "Intentos: ${partida.intentos}"
+        val texto: String = getString(R.string.intentos, partida.intentos)
         return texto
     }
 }

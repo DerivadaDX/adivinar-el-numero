@@ -45,7 +45,7 @@ class MenuGanarTest {
     fun cerrar_MenuVisible_OcultaElMenuYAvisa() {
         mostrarMenu()
 
-        vista(R.id.cerrar_menu_ganar).performClick()
+        vista(R.id.boton_cerrar_menu_ganar).performClick()
 
         assertVisibilidad(View.GONE)
         assertEquals(1, vecesCerrado)
@@ -56,7 +56,7 @@ class MenuGanarTest {
     fun volverAJugar_MenuVisible_OcultaElMenuYAvisa() {
         mostrarMenu()
 
-        vista(R.id.volver_a_jugar).performClick()
+        vista(R.id.boton_volver_a_jugar).performClick()
 
         assertVisibilidad(View.GONE)
         assertEquals(0, vecesCerrado)
@@ -70,8 +70,8 @@ class MenuGanarTest {
 
     private fun assertVisibilidad(visibilidad: Int) {
         assertEquals(visibilidad, vista(R.id.menu_ganar).visibility)
-        assertEquals(visibilidad, vista(R.id.cerrar_menu_ganar).visibility)
-        assertEquals(visibilidad, vista(R.id.volver_a_jugar).visibility)
+        assertEquals(visibilidad, vista(R.id.boton_cerrar_menu_ganar).visibility)
+        assertEquals(visibilidad, vista(R.id.boton_volver_a_jugar).visibility)
     }
 
     private fun vista(id: Int): View = pantalla.findViewById(id)

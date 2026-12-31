@@ -17,8 +17,8 @@ internal class MenuGanar(
     private val menu: View = pantalla.findViewById(R.id.menu_ganar)
     private val numero: TextView = pantalla.findViewById(R.id.numero_final)
     private val intentos: TextView = pantalla.findViewById(R.id.intentos_final)
-    private val cerrar: Button = pantalla.findViewById(R.id.cerrar_menu_ganar)
-    private val volverAJugar: Button = pantalla.findViewById(R.id.volver_a_jugar)
+    private val cerrar: Button = pantalla.findViewById(R.id.boton_cerrar_menu_ganar)
+    private val volverAJugar: Button = pantalla.findViewById(R.id.boton_volver_a_jugar)
 
     private val anchoMenu get() = 3 * pantalla.width / 4
     private val altoMenu get() = anchoMenu / 2
