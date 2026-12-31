@@ -101,13 +101,13 @@ class Juego : AppCompatActivity() {
 
         val estaVacio = texto.isEmpty()
         if (estaVacio) {
-            Mensajes.mostrarError(applicationContext, R.string.ingresar_numero)
+            Mensajes.mostrarError(applicationContext, R.string.error_numero_vacio)
             return
         }
 
         val noEsValido = !Numero.esValido(texto)
         if (noEsValido) {
-            Mensajes.mostrarError(applicationContext, R.string.numero_invalido)
+            Mensajes.mostrarError(applicationContext, R.string.error_numero_invalido)
             return
         }
 
@@ -128,7 +128,7 @@ class Juego : AppCompatActivity() {
 
     private fun mostrarVictoria(numeroGanador: Numero) {
         impedirIngreso()
-        campoNumero.setHint(R.string.ganar)
+        campoNumero.setHint(R.string.mensaje_victoria)
         botonMenu.isEnabled = false
 
         val textoIntentos = crearTextoIntentos()
@@ -143,7 +143,7 @@ class Juego : AppCompatActivity() {
         botonReiniciar.isVisible = false
         botonMenu.isEnabled = true
         campoNumero.setText("")
-        campoNumero.setHint(R.string.numInput)
+        campoNumero.setHint(R.string.indicacion_numero)
         permitirIngreso()
     }
 
