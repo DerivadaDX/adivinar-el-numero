@@ -60,8 +60,7 @@ class MainActivity : AppCompatActivity() {
         try {
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {
-            val noSePudoAbrir: String = getString(R.string.error_politica_de_privacidad)
-            Mensajes.errorMsg(applicationContext, noSePudoAbrir)
+            Mensajes.mostrarError(applicationContext, R.string.error_politica_de_privacidad)
         }
     }
 }

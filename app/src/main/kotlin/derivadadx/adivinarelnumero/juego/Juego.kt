@@ -101,15 +101,13 @@ class Juego : AppCompatActivity() {
 
         val estaVacio = texto.isEmpty()
         if (estaVacio) {
-            val debeIngresarUnNumero: String = getString(R.string.ingresar_numero)
-            Mensajes.errorMsg(applicationContext, debeIngresarUnNumero)
+            Mensajes.mostrarError(applicationContext, R.string.ingresar_numero)
             return
         }
 
         val noEsValido = !Numero.esValido(texto)
         if (noEsValido) {
-            val numeroInvalido: String = getString(R.string.numero_invalido)
-            Mensajes.errorMsg(applicationContext, numeroInvalido)
+            Mensajes.mostrarError(applicationContext, R.string.numero_invalido)
             return
         }
 
