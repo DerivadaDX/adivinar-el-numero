@@ -30,8 +30,8 @@ class JuegoTest {
     @Before
     fun abrirPantalla() {
         val contexto: Context = ApplicationProvider.getApplicationContext()
-        val secreto = Numero.desde(SECRETO)
-        val intent: Intent = Juego.crearIntent(contexto, secreto)
+        val numeroGanador = Numero.desde(NUMERO_GANADOR)
+        val intent: Intent = Juego.crearIntent(contexto, numeroGanador)
 
         escenario = ActivityScenario.launch(intent)
         escenario.onActivity { pantalla = it }
@@ -48,7 +48,7 @@ class JuegoTest {
     }
 
     @Test
-    fun abrir_SinSecreto_EmpiezaSinIntentosNiResultados() {
+    fun abrir_SinNumeroGanador_EmpiezaSinIntentosNiResultados() {
         ActivityScenario.launch(Juego::class.java).use { escenario ->
             escenario.onActivity { pantalla = it }
 
@@ -112,10 +112,10 @@ class JuegoTest {
         assertTrue(seVe(R.id.menu_ganar))
         assertTrue(seVe(R.id.boton_volver_a_jugar))
         assertTrue(seVe(R.id.boton_cerrar_menu_ganar))
-        assertEquals(SECRETO, texto(R.id.numero_final))
+        assertEquals(NUMERO_GANADOR, texto(R.id.numero_final))
         assertEquals("Intentos: 2", texto(R.id.intentos_final))
         assertEquals("Intentos: 2", texto(R.id.intentos))
-        assertEquals(SECRETO, ultimaFila(R.id.numeros))
+        assertEquals(NUMERO_GANADOR, ultimaFila(R.id.numeros))
         assertEquals("4", ultimaFila(R.id.aciertos))
         assertEquals("0", ultimaFila(R.id.regulares))
         assertNull(ShadowToast.getLatestToast())
@@ -147,7 +147,7 @@ class JuegoTest {
 
         ganar()
 
-        assertEquals(SECRETO, texto(R.id.numero_final))
+        assertEquals(NUMERO_GANADOR, texto(R.id.numero_final))
         assertEquals("Intentos: 1", texto(R.id.intentos_final))
     }
 
@@ -160,7 +160,7 @@ class JuegoTest {
         assertFalse(seVe(R.id.menu_ganar))
         assertFalse(seVe(R.id.boton_volver_a_jugar))
         assertFalse(seVe(R.id.boton_cerrar_menu_ganar))
-        assertEquals(SECRETO, ultimaFila(R.id.numeros))
+        assertEquals(NUMERO_GANADOR, ultimaFila(R.id.numeros))
         assertEquals("Intentos: 1", texto(R.id.intentos))
         assertFalse(campo().isEnabled)
     }
@@ -252,7 +252,7 @@ class JuegoTest {
     }
 
     private fun ganar() {
-        proponer(SECRETO)
+        proponer(NUMERO_GANADOR)
     }
 
     private fun tocar(id: Int) {
@@ -273,7 +273,7 @@ class JuegoTest {
 
     private companion object {
 
-        const val SECRETO = "1325"
+        const val NUMERO_GANADOR = "1325"
         const val NUMERO_INVALIDO = "El número ingresado no es un número válido"
         const val DEBE_INGRESAR_UN_NUMERO = "Debe ingresar un número"
     }

@@ -71,22 +71,22 @@ class Juego : AppCompatActivity() {
     }
 
     private fun crearPartida(): Partida {
-        val secreto: Numero = elegirSecreto()
-        val partida = Partida(secreto)
+        val numeroGanador: Numero = determinarNumeroGanador()
+        val partida = Partida(numeroGanador)
         return partida
     }
 
-    private fun elegirSecreto(): Numero {
+    private fun determinarNumeroGanador(): Numero {
         if (BuildConfig.DEBUG) {
-            val cifras: String? = intent.getStringExtra(SECRETO)
+            val cifras: String? = intent.getStringExtra(NUMERO_GANADOR)
             if (cifras != null) {
-                val secretoElegido = Numero.desde(cifras)
-                return secretoElegido
+                val numeroGanadorRecibido = Numero.desde(cifras)
+                return numeroGanadorRecibido
             }
         }
 
-        val secreto = Numero.generar(DigitosAleatorios)
-        return secreto
+        val numeroGanador = Numero.generar(DigitosAleatorios)
+        return numeroGanador
     }
 
     private fun prepararCampoNumero() {
@@ -209,6 +209,6 @@ class Juego : AppCompatActivity() {
     }
 
     internal companion object {
-        const val SECRETO = "secreto"
+        const val NUMERO_GANADOR = "numero_ganador"
     }
 }
