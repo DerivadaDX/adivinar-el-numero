@@ -48,13 +48,24 @@ class Juego : AppCompatActivity() {
             alVolverAJugar = { reiniciar() }
         )
         teclado = getSystemService(InputMethodManager::class.java)
-        partida = crearPartida()
+        partida = crearOReanudarPartida(savedInstanceState)
 
         BordesDePantalla.ajustar(this, pantalla)
-        actualizarIntentos()
         prepararCampoNumero()
         botonMenu.setOnClickListener { alternarBotonReiniciar() }
         botonReiniciar.setOnClickListener { reiniciar() }
+        mostrarPartida()
+        restaurarMenuGanar(savedInstanceState)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+
+        val cifrasPropuestas: List<String> = partida.jugadas.map { it.numeroPropuesto.cifras }
+        val cifrasPropuestasGuardables = ArrayList(cifrasPropuestas)
+        outState.putString(NUMERO_GANADOR, partida.numeroGanador.cifras)
+        outState.putStringArrayList(NUMEROS_PROPUESTOS, cifrasPropuestasGuardables)
+        outState.putBoolean(MENU_GANAR_ABIERTO, menuGanar.estaAbierto)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -70,6 +81,21 @@ class Juego : AppCompatActivity() {
         return tabla
     }
 
+    private fun crearOReanudarPartida(estado: Bundle?): Partida {
+        val cifrasGanadoras: String? = estado?.getString(NUMERO_GANADOR)
+        val noHayPartidaGuardada = cifrasGanadoras == null
+        if (noHayPartidaGuardada) {
+            val partidaNueva: Partida = crearPartida()
+            return partidaNueva
+        }
+
+        val cifrasPropuestas: List<String> = estado.getStringArrayList(NUMEROS_PROPUESTOS).orEmpty()
+        val numeroGanador = Numero.desde(cifrasGanadoras)
+        val numerosPropuestos: List<Numero> = cifrasPropuestas.map { Numero.desde(it) }
+        val partidaReanudada = Partida.reanudar(numeroGanador, numerosPropuestos)
+        return partidaReanudada
+    }
+
     private fun crearPartida(): Partida {
         val numeroGanador: Numero = determinarNumeroGanador()
         val partida = Partida(numeroGanador)
@@ -79,7 +105,8 @@ class Juego : AppCompatActivity() {
     private fun determinarNumeroGanador(): Numero {
         if (BuildConfig.DEBUG) {
             val cifras: String? = intent.getStringExtra(NUMERO_GANADOR)
-            if (cifras != null) {
+            val seRecibioUnNumero = cifras != null
+            if (seRecibioUnNumero) {
                 val numeroGanadorRecibido = Numero.desde(cifras)
                 return numeroGanadorRecibido
             }
@@ -87,6 +114,23 @@ class Juego : AppCompatActivity() {
 
         val numeroGanador = Numero.generar(DigitosAleatorios)
         return numeroGanador
+    }
+
+    private fun mostrarPartida() {
+        partida.jugadas.forEach { tabla.agregar(it.numeroPropuesto, it.pista) }
+        actualizarIntentos()
+
+        if (partida.gano) {
+            terminarPartida()
+        }
+    }
+
+    private fun restaurarMenuGanar(estado: Bundle?) {
+        val estabaAbierto: Boolean = estado?.getBoolean(MENU_GANAR_ABIERTO) ?: false
+        if (estabaAbierto) {
+            // Se espera a que la pantalla tenga medidas porque el menú calcula las suyas a partir de ellas.
+            pantalla.post { abrirMenuGanar() }
+        }
     }
 
     private fun prepararCampoNumero() {
@@ -141,17 +185,21 @@ class Juego : AppCompatActivity() {
         actualizarIntentos()
 
         if (partida.gano) {
-            mostrarVictoria(numeroPropuesto)
+            terminarPartida()
+            abrirMenuGanar()
         }
     }
 
-    private fun mostrarVictoria(numeroGanador: Numero) {
+    private fun terminarPartida() {
         impedirIngreso()
         campoNumero.setHint(R.string.mensaje_victoria)
+    }
+
+    private fun abrirMenuGanar() {
         botonMenu.isEnabled = false
 
         val textoIntentos = crearTextoIntentos()
-        menuGanar.mostrar(numeroGanador, textoIntentos)
+        menuGanar.mostrar(partida.numeroGanador, textoIntentos)
     }
 
     private fun reiniciar() {
@@ -189,12 +237,14 @@ class Juego : AppCompatActivity() {
 
     private fun permitirIngreso() {
         campoNumero.isEnabled = true
+        campoNumero.isFocusableInTouchMode = true
         campoNumero.requestFocus()
         teclado.showSoftInput(campoNumero, InputMethodManager.SHOW_IMPLICIT)
     }
 
     private fun impedirIngreso() {
         campoNumero.isEnabled = false
+        campoNumero.isFocusable = false
         teclado.hideSoftInputFromWindow(campoNumero.windowToken, 0)
     }
 
@@ -210,5 +260,7 @@ class Juego : AppCompatActivity() {
 
     internal companion object {
         const val NUMERO_GANADOR = "numero_ganador"
+        private const val NUMEROS_PROPUESTOS = "numeros_propuestos"
+        private const val MENU_GANAR_ABIERTO = "menu_ganar_abierto"
     }
 }

@@ -1,6 +1,6 @@
 package derivadadx.adivinarelnumero.model
 
-internal class Partida(private val numeroGanador: Numero) {
+internal class Partida(val numeroGanador: Numero) {
 
     var jugadas: List<Jugada> = emptyList()
         private set

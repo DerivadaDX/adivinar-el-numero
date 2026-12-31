@@ -144,9 +144,12 @@ class PartidaTest {
         partida.probar(primerNumeroPropuesto)
         partida.probar(segundoNumeroPropuesto)
 
-        val primeraJugada = Jugada(primerNumeroPropuesto, Pista(aciertos = 0, regulares = 0))
-        val segundaJugada = Jugada(segundoNumeroPropuesto, Pista(aciertos = 2, regulares = 2))
-        assertEquals(listOf(primeraJugada, segundaJugada), partida.jugadas)
+        val primeraPista = Pista(aciertos = 0, regulares = 0)
+        val segundaPista = Pista(aciertos = 2, regulares = 2)
+        val primeraJugada = Jugada(primerNumeroPropuesto, primeraPista)
+        val segundaJugada = Jugada(segundoNumeroPropuesto, segundaPista)
+        val esperadas = listOf(primeraJugada, segundaJugada)
+        assertEquals(esperadas, partida.jugadas)
     }
 
     @Test
@@ -158,9 +161,12 @@ class PartidaTest {
 
         val partida = Partida.reanudar(numeroGanador, numerosPropuestos)
 
-        val primeraJugada = Jugada(primerNumeroPropuesto, Pista(aciertos = 0, regulares = 0))
-        val segundaJugada = Jugada(segundoNumeroPropuesto, Pista(aciertos = 2, regulares = 2))
-        assertEquals(listOf(primeraJugada, segundaJugada), partida.jugadas)
+        val primeraPista = Pista(aciertos = 0, regulares = 0)
+        val segundaPista = Pista(aciertos = 2, regulares = 2)
+        val primeraJugada = Jugada(primerNumeroPropuesto, primeraPista)
+        val segundaJugada = Jugada(segundoNumeroPropuesto, segundaPista)
+        val esperadas = listOf(primeraJugada, segundaJugada)
+        assertEquals(esperadas, partida.jugadas)
         assertEquals(2, partida.intentos)
         assertFalse(partida.gano)
     }

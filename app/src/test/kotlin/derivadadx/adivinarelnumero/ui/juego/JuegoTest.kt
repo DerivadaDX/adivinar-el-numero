@@ -221,6 +221,64 @@ class JuegoTest {
         assertPartidaNueva()
     }
 
+    @Test
+    fun recrearPantalla_PartidaEnCurso_ContinuaLaMismaPartida() {
+        proponer("1234")
+        proponer("5678")
+
+        recrearPantalla()
+
+        assertEquals("Intentos: 2", texto(R.id.intentos))
+        assertEquals("5678\n1234\n", texto(R.id.numeros))
+        assertEquals("0\n1\n", texto(R.id.aciertos))
+        assertEquals("1\n2\n", texto(R.id.regulares))
+        ganar()
+        assertTrue(seVe(R.id.menu_ganar))
+        assertEquals("Intentos: 3", texto(R.id.intentos_final))
+    }
+
+    @Test
+    fun recrearPantalla_MenuGanarAbierto_SigueAbierto() {
+        proponer("1234")
+        ganar()
+
+        recrearPantalla()
+
+        assertTrue(seVe(R.id.menu_ganar))
+        assertTrue(seVe(R.id.boton_volver_a_jugar))
+        assertTrue(seVe(R.id.boton_cerrar_menu_ganar))
+        assertEquals(NUMERO_GANADOR, texto(R.id.numero_final))
+        assertEquals("Intentos: 2", texto(R.id.intentos_final))
+        assertEquals("¡Bien hecho!", campo().hint.toString())
+        assertFalse(campo().isEnabled)
+        assertFalse(campo().isFocusable)
+        assertFalse(vista(R.id.boton_menu).isEnabled)
+    }
+
+    @Test
+    fun recrearPantalla_MenuGanarCerrado_SigueCerrado() {
+        ganar()
+        tocar(R.id.boton_cerrar_menu_ganar)
+
+        recrearPantalla()
+
+        assertFalse(seVe(R.id.menu_ganar))
+        assertFalse(seVe(R.id.boton_volver_a_jugar))
+        assertFalse(seVe(R.id.boton_cerrar_menu_ganar))
+        assertEquals("¡Bien hecho!", campo().hint.toString())
+        assertFalse(campo().isEnabled)
+        assertTrue(vista(R.id.boton_menu).isEnabled)
+    }
+
+    @Test
+    fun recrearPantalla_NumeroAMedioEscribir_LoConserva() {
+        campo().setText("12")
+
+        recrearPantalla()
+
+        assertEquals("12", texto(R.id.campo_numero))
+    }
+
     private fun assertPartidaNueva() {
         assertEquals("Intentos: 0", texto(R.id.intentos))
         assertEquals("", texto(R.id.numeros))
@@ -253,6 +311,12 @@ class JuegoTest {
 
     private fun ganar() {
         proponer(NUMERO_GANADOR)
+    }
+
+    private fun recrearPantalla() {
+        pantalla.intent.removeExtra(Juego.NUMERO_GANADOR)
+        escenario.recreate()
+        escenario.onActivity { pantalla = it }
     }
 
     private fun tocar(id: Int) {
