@@ -36,6 +36,7 @@ internal class PartidaGuardada(contexto: Context) {
             .split(SEPARADOR)
             .filter { it.isNotEmpty() }
             .map { Numero.desde(it) }
+
         val partida = Partida.reanudar(numeroGanador, numerosPropuestos)
         return partida
     }
