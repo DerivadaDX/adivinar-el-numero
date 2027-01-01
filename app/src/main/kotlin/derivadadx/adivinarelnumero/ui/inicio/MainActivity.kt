@@ -9,6 +9,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import androidx.core.view.isVisible
+import derivadadx.adivinarelnumero.BuildConfig
 import derivadadx.adivinarelnumero.R
 import derivadadx.adivinarelnumero.data.PartidaGuardada
 import derivadadx.adivinarelnumero.model.Partida
@@ -31,6 +32,7 @@ class MainActivity : AppCompatActivity() {
         val botonInstrucciones: Button = findViewById(R.id.boton_instrucciones)
         val botonSalir: Button = findViewById(R.id.boton_salir)
         val enlacePrivacidad: TextView = findViewById(R.id.enlace_privacidad)
+        val version: TextView = findViewById(R.id.version)
         botonContinuar = findViewById(R.id.boton_continuar)
         partidaGuardada = PartidaGuardada(this)
 
@@ -40,6 +42,7 @@ class MainActivity : AppCompatActivity() {
         botonInstrucciones.setOnClickListener { abrirInstrucciones() }
         botonSalir.setOnClickListener { salir() }
         enlacePrivacidad.setOnClickListener { abrirPoliticaDePrivacidad() }
+        version.text = getString(R.string.version, BuildConfig.VERSION_NAME)
     }
 
     override fun onStart() {

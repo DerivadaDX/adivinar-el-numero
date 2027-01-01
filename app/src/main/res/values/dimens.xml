@@ -12,6 +12,7 @@
     <dimen name="thin_stroke">1dp</dimen>
 
     <dimen name="title_size">40sp</dimen>
+    <dimen name="small_text_size_hdpi">12sp</dimen>
     <dimen name="normal_text_size_hdpi">16sp</dimen>
     <dimen name="big_text_size_hdpi">20sp</dimen>
 

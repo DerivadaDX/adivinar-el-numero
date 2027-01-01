@@ -8,6 +8,7 @@ import android.widget.TextView
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import derivadadx.adivinarelnumero.BuildConfig
 import derivadadx.adivinarelnumero.R
 import derivadadx.adivinarelnumero.data.PartidaGuardada
 import derivadadx.adivinarelnumero.model.Numero
@@ -152,6 +153,14 @@ class MainActivityIntegracionTest {
 
         assertEquals("No se pudo abrir la política de privacidad", ShadowToast.getTextOfLatestToast())
         assertFalse(pantalla.isFinishing)
+    }
+
+    @Test
+    fun abrir_VersionDeApp_SeMuestra() {
+        val version: TextView = pantalla.findViewById(R.id.version)
+
+        assertTrue(seVe(R.id.version))
+        assertEquals("v.${BuildConfig.VERSION_NAME}", version.text.toString())
     }
 
     private fun assertJuegoAbiertoConIntentos(intentosEsperados: String) {

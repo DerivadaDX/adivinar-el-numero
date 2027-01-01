@@ -47,7 +47,8 @@ image:
 
 install: image
 	$(GRADLE) assembleDebug
-	docker exec $(EMULATOR_CONTAINER) adb wait-for-device
+	docker exec $(EMULATOR_CONTAINER) adb wait-for-device shell \
+		'until [ "$$(getprop sys.boot_completed)" = 1 ]; do sleep 1; done'
 	docker exec $(EMULATOR_CONTAINER) adb install -r app/build/outputs/apk/debug/app-debug.apk
 	docker exec $(EMULATOR_CONTAINER) adb shell am start -n derivadadx.juegodelnumero/.MainActivity
 
