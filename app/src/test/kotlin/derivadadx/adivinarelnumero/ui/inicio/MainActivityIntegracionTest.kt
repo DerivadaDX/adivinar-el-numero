@@ -2,6 +2,7 @@ package derivadadx.adivinarelnumero.ui.inicio
 
 import android.app.Application
 import android.content.Intent
+import android.graphics.Rect
 import android.view.View
 import android.widget.TextView
 import androidx.lifecycle.Lifecycle
@@ -24,6 +25,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowApplication
 import org.robolectric.shadows.ShadowToast
 
@@ -120,6 +122,19 @@ class MainActivityIntegracionTest {
     }
 
     @Test
+    @Config(qualifiers = "w320dp-h480dp")
+    fun desplazar_PantallaChicaConPartidaGuardada_MuestraSalirEntero() {
+        guardarPartida()
+        volverALaPantalla()
+        val altoContinuar: Int = vista(R.id.boton_continuar).height
+
+        desplazarHasta(R.id.boton_salir)
+
+        val altoVisible: Int = altoVisible(R.id.boton_salir)
+        assertEquals(altoContinuar, altoVisible)
+    }
+
+    @Test
     fun politicaDePrivacidad_Tocar_AbreLaPaginaEnElNavegador() {
         tocar(R.id.enlace_privacidad)
 
@@ -167,6 +182,19 @@ class MainActivityIntegracionTest {
     private fun tocar(id: Int) {
         assertTrue("El botón no se ve", seVe(id))
         vista(id).performClick()
+    }
+
+    private fun desplazarHasta(id: Int) {
+        val vista: View = vista(id)
+        val vistaEntera = Rect(0, 0, vista.width, vista.height)
+        vista.requestRectangleOnScreen(vistaEntera, true)
+    }
+
+    private fun altoVisible(id: Int): Int {
+        val parteVisible = Rect()
+        vista(id).getGlobalVisibleRect(parteVisible)
+        val alto: Int = parteVisible.height()
+        return alto
     }
 
     private fun seVe(id: Int) = vista(id).isShown

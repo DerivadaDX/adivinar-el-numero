@@ -20,40 +20,46 @@
         android:background="@drawable/borde_negro">
     </TextView>
 
-    <RelativeLayout
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/titulo"
         android:layout_above="@+id/enlace_privacidad"
-        android:gravity="center_vertical">
+        android:fillViewport="true">
 
-        <Button
-            style="@style/BotonMenu"
-            android:id="@+id/boton_continuar"
-            android:text="@string/continuar"
-            android:background="@drawable/boton_naranja"/>
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
 
-        <Button
-            style="@style/BotonMenu"
-            android:id="@+id/boton_nueva_partida"
-            android:text="@string/nueva_partida"
-            android:background="@drawable/boton_verde"
-            android:layout_below="@id/boton_continuar"/>
+            <Button
+                style="@style/BotonMenu"
+                android:id="@+id/boton_continuar"
+                android:text="@string/continuar"
+                android:background="@drawable/boton_naranja"/>
 
-        <Button
-            style="@style/BotonMenu"
-            android:id="@+id/boton_instrucciones"
-            android:text="@string/instrucciones"
-            android:background="@drawable/boton_azul"
-            android:layout_below="@id/boton_nueva_partida"/>
+            <Button
+                style="@style/BotonMenu"
+                android:id="@+id/boton_nueva_partida"
+                android:text="@string/nueva_partida"
+                android:background="@drawable/boton_verde"
+                android:layout_below="@id/boton_continuar"/>
 
-        <Button
-            style="@style/BotonMenu"
-            android:id="@+id/boton_salir"
-            android:text="@string/salir"
-            android:background="@drawable/boton_rojo"
-            android:layout_below="@id/boton_instrucciones"/>
-    </RelativeLayout>
+            <Button
+                style="@style/BotonMenu"
+                android:id="@+id/boton_instrucciones"
+                android:text="@string/instrucciones"
+                android:background="@drawable/boton_azul"
+                android:layout_below="@id/boton_nueva_partida"/>
+
+            <Button
+                style="@style/BotonMenu"
+                android:id="@+id/boton_salir"
+                android:text="@string/salir"
+                android:background="@drawable/boton_rojo"
+                android:layout_below="@id/boton_instrucciones"/>
+        </RelativeLayout>
+    </ScrollView>
 
     <TextView
         android:id="@id/enlace_privacidad"
