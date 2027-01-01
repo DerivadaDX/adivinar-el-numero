@@ -6,6 +6,6 @@
     "version": "commit-and-tag-version --skip.commit=true --skip.tag=true"
   },
   "devDependencies": {
-    "commit-and-tag-version": "^13.0.0"
+    "commit-and-tag-version": "^13.6.3"
   }
 }
