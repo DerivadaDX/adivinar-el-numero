@@ -3,7 +3,8 @@
 
     <!-- Pantalla inicial -->
     <string name="titulo">ADIVINAR EL\n NÚMERO</string>
-    <string name="jugar">Jugar</string>
+    <string name="continuar">Continuar</string>
+    <string name="nueva_partida">Nueva partida</string>
     <string name="instrucciones">Instrucciones</string>
     <string name="salir">Salir</string>
     <string name="politica_de_privacidad">Política de privacidad</string>

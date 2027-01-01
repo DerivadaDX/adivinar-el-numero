@@ -3,14 +3,20 @@ package derivadadx.adivinarelnumero.ui.inicio
 import android.app.Application
 import android.content.Intent
 import android.view.View
+import android.widget.TextView
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import derivadadx.adivinarelnumero.R
+import derivadadx.adivinarelnumero.data.PartidaGuardada
+import derivadadx.adivinarelnumero.model.Numero
+import derivadadx.adivinarelnumero.model.Partida
 import derivadadx.adivinarelnumero.ui.instrucciones.Instrucciones
 import derivadadx.adivinarelnumero.ui.juego.Juego
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -27,12 +33,15 @@ class MainActivityIntegracionTest {
     private lateinit var escenario: ActivityScenario<MainActivity>
     private lateinit var pantalla: MainActivity
     private lateinit var aplicacion: ShadowApplication
+    private lateinit var partidaGuardada: PartidaGuardada
 
     @Before
     fun abrirPantalla() {
         escenario = ActivityScenario.launch(MainActivity::class.java)
         escenario.onActivity { pantalla = it }
-        aplicacion = shadowOf(ApplicationProvider.getApplicationContext<Application>())
+        val contexto: Application = ApplicationProvider.getApplicationContext()
+        partidaGuardada = PartidaGuardada(contexto)
+        aplicacion = shadowOf(contexto)
         aplicacion.clearNextStartedActivities()
     }
 
@@ -42,10 +51,55 @@ class MainActivityIntegracionTest {
     }
 
     @Test
-    fun jugar_Tocar_AbreElJuego() {
-        tocar(R.id.boton_jugar)
+    fun nuevaPartida_Tocar_AbreElJuego() {
+        tocar(R.id.boton_nueva_partida)
 
         assertEquals(Juego::class.java.name, pantallaAbierta().component?.className)
+    }
+
+    @Test
+    fun abrir_SinPartidaGuardada_NoMuestraContinuar() {
+        assertFalse(seVe(R.id.boton_continuar))
+    }
+
+    @Test
+    fun volver_ConPartidaGuardada_MuestraContinuar() {
+        guardarPartida()
+
+        volverALaPantalla()
+
+        assertTrue(seVe(R.id.boton_continuar))
+    }
+
+    @Test
+    fun volver_ConPartidaBorrada_NoMuestraContinuar() {
+        guardarPartida()
+        volverALaPantalla()
+        partidaGuardada.borrar()
+
+        volverALaPantalla()
+
+        assertFalse(seVe(R.id.boton_continuar))
+    }
+
+    @Test
+    fun continuar_Tocar_AbreLaPartidaGuardada() {
+        guardarPartida()
+        volverALaPantalla()
+
+        tocar(R.id.boton_continuar)
+
+        assertJuegoAbiertoConIntentos("Intentos: 1")
+    }
+
+    @Test
+    fun nuevaPartida_ConPartidaGuardada_AbreOtraPartida() {
+        guardarPartida()
+        volverALaPantalla()
+
+        tocar(R.id.boton_nueva_partida)
+
+        assertJuegoAbiertoConIntentos("Intentos: 0")
     }
 
     @Test
@@ -85,9 +139,39 @@ class MainActivityIntegracionTest {
         assertFalse(pantalla.isFinishing)
     }
 
-    private fun tocar(id: Int) {
-        pantalla.findViewById<View>(id).performClick()
+    private fun assertJuegoAbiertoConIntentos(intentosEsperados: String) {
+        val intent: Intent? = aplicacion.nextStartedActivity
+        assertNotNull("No se abrió el juego", intent)
+
+        ActivityScenario.launch<Juego>(intent).use { escenarioJuego ->
+            escenarioJuego.onActivity { juego ->
+                val intentos: TextView = juego.findViewById(R.id.intentos)
+                assertEquals(intentosEsperados, intentos.text.toString())
+            }
+        }
     }
+
+    private fun guardarPartida() {
+        val numeroGanador = Numero.desde("1325")
+        val numeroPropuesto = Numero.desde("1234")
+        val partida = Partida(numeroGanador)
+        partida.probar(numeroPropuesto)
+        partidaGuardada.guardar(partida)
+    }
+
+    private fun volverALaPantalla() {
+        escenario.moveToState(Lifecycle.State.CREATED)
+        escenario.moveToState(Lifecycle.State.RESUMED)
+    }
+
+    private fun tocar(id: Int) {
+        assertTrue("El botón no se ve", seVe(id))
+        vista(id).performClick()
+    }
+
+    private fun seVe(id: Int) = vista(id).isShown
+
+    private fun vista(id: Int): View = pantalla.findViewById(id)
 
     private fun pantallaAbierta(): Intent = aplicacion.nextStartedActivity
 }

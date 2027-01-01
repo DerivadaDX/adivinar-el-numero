@@ -29,16 +29,23 @@
 
         <Button
             style="@style/BotonMenu"
-            android:id="@+id/boton_jugar"
-            android:text="@string/jugar"
-            android:background="@drawable/boton_verde"/>
+            android:id="@+id/boton_continuar"
+            android:text="@string/continuar"
+            android:background="@drawable/boton_naranja"/>
+
+        <Button
+            style="@style/BotonMenu"
+            android:id="@+id/boton_nueva_partida"
+            android:text="@string/nueva_partida"
+            android:background="@drawable/boton_verde"
+            android:layout_below="@id/boton_continuar"/>
 
         <Button
             style="@style/BotonMenu"
             android:id="@+id/boton_instrucciones"
             android:text="@string/instrucciones"
             android:background="@drawable/boton_azul"
-            android:layout_below="@id/boton_jugar"/>
+            android:layout_below="@id/boton_nueva_partida"/>
 
         <Button
             style="@style/BotonMenu"
