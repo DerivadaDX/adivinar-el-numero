@@ -12,5 +12,7 @@
     <color name="alpha_verde">#20208020</color>
     <color name="azul">#0000FF</color>
     <color name="alpha_azul">#200000FF</color>
+    <color name="naranja">#E06C00</color>
+    <color name="alpha_naranja">#20E06C00</color>
 
 </resources>

@@ -14,7 +14,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class MenuGanarTest {
+class MenuGanarIntegracionTest {
 
     private lateinit var pantalla: View
     private lateinit var menuGanar: MenuGanar
