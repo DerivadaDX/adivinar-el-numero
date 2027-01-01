@@ -18,6 +18,18 @@ con 0. Después de cada intento, el juego responde con dos indicadores:
 Por ejemplo, si el número a adivinar es 5904 y se propone 4951, el resultado es 1 acierto (el 9) y 2 regulares (el 4 y
 el 5).
 
+<p align="center">
+  <img src="docs/adivinar-el-numero.webp" width="320" alt="Partida con cuatro intentos en la que 4951 tiene 1 acierto y 2 regulares">
+</p>
+
+## Instalación
+
+Adivinar el número está disponible en
+[Google Play](https://play.google.com/store/apps/details?id=derivadadx.juegodelnumero) para Android 6.0 o posterior.
+
+También se puede descargar el archivo `adivinar-el-numero-vX.Y.Z.apk` de la sección **Assets** de la
+[última versión publicada](https://github.com/DerivadaDX/adivinar-el-numero/releases/latest) e instalarlo manualmente.
+
 ## Desarrollo local
 
 Se necesitan Docker y `make`. El JDK, el SDK de Android y el emulador se instalan dentro de las imágenes de Docker.
@@ -38,8 +50,9 @@ make emulator   # abre el emulador y ocupa la terminal hasta cerrarlo
 make install    # en otra terminal: compila, instala y abre la app
 ```
 
-El emulador necesita Linux con KVM y un escritorio con X11, y su imagen ocupa varios GB. El dispositivo virtual y la
-caché de Gradle se guardan en los volúmenes `adivinar-el-numero-avd` y `adivinar-el-numero-gradle`.
+El emulador necesita Linux con KVM y un escritorio con X11, y su imagen ocupa varios GB. El dispositivo virtual y las
+cachés de Gradle y Maven se guardan en los volúmenes `adivinar-el-numero-avd`, `adivinar-el-numero-gradle` y
+`adivinar-el-numero-maven`.
 
 `make clean` borra los archivos generados por la compilación.
 
