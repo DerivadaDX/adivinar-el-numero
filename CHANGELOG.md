@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.2.0](https://github.com/DerivadaDX/adivinar-el-numero/compare/v1.1.1...v1.2.0) (2027-01-01)
+
+### Features
+
+* **app:** se agregó la opción de continuar la partida ([#25](https://github.com/DerivadaDX/adivinar-el-numero/issues/25)) ([48e4181](https://github.com/DerivadaDX/adivinar-el-numero/commit/48e41812bded9eb5201faec00a391b92774f028c))
+* **app:** se agregó la versión de la app en la pantalla inicial ([#26](https://github.com/DerivadaDX/adivinar-el-numero/issues/26)) ([b44d305](https://github.com/DerivadaDX/adivinar-el-numero/commit/b44d305b96c79a70c2c2e9fab0292c74aa45bd29))
+
 ## [1.1.1](https://github.com/DerivadaDX/adivinar-el-numero/compare/v1.1.0...v1.1.1) (2026-12-31)
 
 ### Bug Fixes
